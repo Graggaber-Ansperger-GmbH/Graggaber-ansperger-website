@@ -2,14 +2,18 @@
 # Anleitung: README.md, Abschnitt „Inhalte pflegen (CMS)“
 
 # ---------------------------------------------------------------------------
-# Anmeldung über DecapBridge (E-Mail + Passwort, kein GitHub-Konto nötig).
+# Anmeldung über DecapBridge (Google, Microsoft oder E-Mail + Passwort; kein GitHub-Konto nötig).
 # Seite im DecapBridge-Dashboard: decapbridge.com → My Sites → Graggaber & Ansperger
 # ---------------------------------------------------------------------------
 backend:
   name: git-gateway
   repo: Graggaber-Ansperger-GmbH/Graggaber-ansperger-website
   branch: main
-  identity_url: https://auth.decapbridge.com/sites/d9bd56f6-4d1a-4b26-93cc-1c62e515c0ca
+  # PKCE: Anmeldung über die DecapBridge-Seite – mit Google, Microsoft oder E-Mail + Passwort
+  auth_type: pkce
+  base_url: https://auth.decapbridge.com
+  auth_endpoint: /sites/d9bd56f6-4d1a-4b26-93cc-1c62e515c0ca/pkce
+  auth_token_endpoint: /sites/d9bd56f6-4d1a-4b26-93cc-1c62e515c0ca/token
   gateway_url: https://gateway.decapbridge.com
   commit_messages:
     create: "Neu: {{collection}} „{{slug}}“ (von {{author-name}})"
@@ -17,6 +21,13 @@ backend:
     delete: "Gelöscht: {{collection}} „{{slug}}“ (von {{author-name}})"
     uploadMedia: "Bild hochgeladen: {{path}} (von {{author-name}})"
     deleteMedia: "Bild gelöscht: {{path}} (von {{author-name}})"
+
+# Namen und E-Mail der angemeldeten Person aus DecapBridge übernehmen
+auth:
+  email_claim: email
+  first_name_claim: first_name
+  last_name_claim: last_name
+  avatar_url_claim: avatar_url
 
 # Lokal testen ohne Anmeldung: `npx decap-server` starten, dann http://localhost:4321/admin/
 local_backend: true
