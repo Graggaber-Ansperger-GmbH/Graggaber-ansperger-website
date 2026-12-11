@@ -100,8 +100,10 @@ Die Website läuft dann auf http://localhost:4321.
    |---|---|
    | `erdbau-anfrage` | vorerst private Adresse des Website-Betreuers, später office@graggaber-ansperger.at |
    | `kontakt` | vorerst private Adresse des Website-Betreuers, später office@graggaber-ansperger.at |
-   | `mietanfrage` | info@lungauer-baumaschinenverleih.at |
-   | `getraenke-anfrage` | office@luges.at |
+   | `mietanfrage` | vorerst private Adresse des Website-Betreuers, später info@lungauer-baumaschinenverleih.at |
+   | `getraenke-anfrage` | vorerst private Adresse des Website-Betreuers, später office@luges.at |
+
+   **Empfänger ändern:** Bei der Benachrichtigung auf **⋯ → Edit** klicken, die neue Adresse eintragen und speichern.
 
    **Wichtig:** Netlify schickt an jede Empfängeradresse eine Bestätigungs-E-Mail. Erst wenn dort auf den Link geklickt wurde, kommen die Anfragen an. Bis dahin steht in Netlify „Waiting for … to confirm“. Anfragen gehen trotzdem nie verloren, sie stehen immer auch unter **Forms → Submissions**.
 
