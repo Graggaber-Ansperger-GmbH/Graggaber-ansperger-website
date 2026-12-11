@@ -17,3 +17,6 @@ _entwurf/
 
 # Lokale Claude-Einstellungen
 .claude/
+
+# Persönliche Lesezeichen-Datei (nur lokal)
+Website-Lesezeichen.html
