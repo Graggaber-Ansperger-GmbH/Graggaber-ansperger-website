@@ -1,0 +1,26 @@
+{
+  "name": "Kehrmaschine Bema 35 Dual 2600",
+  "kategorie": "radlader",
+  "einsatz": "Kehrbesen für den Radlader WA200-5",
+  "status": "anfrage",
+  "preis_tag": 175,
+  "preis_woche": 540,
+  "preis_monat": 1550,
+  "technische_daten": [
+    {
+      "bezeichnung": "Arbeitsbreite",
+      "wert": "2.600 mm"
+    },
+    {
+      "bezeichnung": "Fassungsvermögen",
+      "wert": "0,5 m³"
+    },
+    {
+      "bezeichnung": "Passend für",
+      "wert": "WA200-5"
+    }
+  ],
+  "bild": "../../assets/maschinen/m-kehr.jpg",
+  "beliebt": false,
+  "reihenfolge": 160
+}

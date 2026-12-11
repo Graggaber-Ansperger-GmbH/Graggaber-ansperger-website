@@ -1,0 +1,26 @@
+{
+  "name": "Minidumper Muck Truck II",
+  "kategorie": "transport",
+  "einsatz": "Kleiner Dumper für Gärten und schmale Wege",
+  "status": "anfrage",
+  "preis_tag": 77,
+  "preis_woche": 275,
+  "preis_monat": 745,
+  "technische_daten": [
+    {
+      "bezeichnung": "Nutzlast",
+      "wert": "550 kg"
+    },
+    {
+      "bezeichnung": "Breite",
+      "wert": "711 mm"
+    },
+    {
+      "bezeichnung": "Leistung",
+      "wert": "5,5 PS Benzin"
+    }
+  ],
+  "bild": "../../assets/maschinen/m-muck.jpg",
+  "beliebt": false,
+  "reihenfolge": 410
+}

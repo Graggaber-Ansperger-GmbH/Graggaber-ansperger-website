@@ -1,0 +1,26 @@
+{
+  "name": "Bergmann Mulde 3012",
+  "kategorie": "transport",
+  "einsatz": "Großer Dumper für Erdbewegung",
+  "status": "anfrage",
+  "preis_tag": 385,
+  "preis_woche": 1650,
+  "preis_monat": 3850,
+  "technische_daten": [
+    {
+      "bezeichnung": "Gewicht",
+      "wert": "9.100 kg"
+    },
+    {
+      "bezeichnung": "Breite",
+      "wert": "2.500 mm"
+    },
+    {
+      "bezeichnung": "Fassungsvermögen",
+      "wert": "8,5 m³"
+    }
+  ],
+  "bild": "../../assets/maschinen/m-bergmann.jpg",
+  "beliebt": false,
+  "reihenfolge": 460
+}

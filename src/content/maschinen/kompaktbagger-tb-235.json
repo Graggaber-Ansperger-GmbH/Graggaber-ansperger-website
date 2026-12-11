@@ -1,0 +1,26 @@
+{
+  "name": "Kompaktbagger TB 235",
+  "kategorie": "bagger",
+  "einsatz": "Kompaktbagger für Hausanschlüsse und Fundamente",
+  "status": "anfrage",
+  "preis_tag": 190,
+  "preis_woche": 595,
+  "preis_monat": 1690,
+  "technische_daten": [
+    {
+      "bezeichnung": "Eigengewicht",
+      "wert": "3.605 kg"
+    },
+    {
+      "bezeichnung": "Breite",
+      "wert": "1.630 mm"
+    },
+    {
+      "bezeichnung": "Grabtiefe",
+      "wert": "3.415 mm"
+    }
+  ],
+  "bild": "../../assets/maschinen/m-tb235.jpg",
+  "beliebt": false,
+  "reihenfolge": 60
+}

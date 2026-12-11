@@ -1,0 +1,22 @@
+{
+  "name": "Bauschuttrutsche",
+  "kategorie": "zubehoer",
+  "einsatz": "Bauschutt sicher vom Gerüst in den Container",
+  "status": "anfrage",
+  "preis_tag": 33,
+  "preis_woche": 120,
+  "preis_monat": 370,
+  "technische_daten": [
+    {
+      "bezeichnung": "Ausstattung",
+      "wert": "inkl. Einfülltrichter und Brüstungsrahmen"
+    },
+    {
+      "bezeichnung": "Länge",
+      "wert": "bis ca. 11 m ausziehbar"
+    }
+  ],
+  "bild": "../../assets/maschinen/m-rutsche.jpg",
+  "beliebt": false,
+  "reihenfolge": 720
+}

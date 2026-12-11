@@ -1,0 +1,26 @@
+{
+  "name": "Rüttelplatte AVP3020",
+  "kategorie": "verdichten",
+  "einsatz": "Mittelschwere Rüttelplatte für Unterbau und Einfahrten",
+  "status": "anfrage",
+  "preis_tag": 61,
+  "preis_woche": 185,
+  "preis_monat": 390,
+  "technische_daten": [
+    {
+      "bezeichnung": "Motor",
+      "wert": "Diesel"
+    },
+    {
+      "bezeichnung": "Arbeitsbreite",
+      "wert": "500 mm"
+    },
+    {
+      "bezeichnung": "Einsatzgewicht",
+      "wert": "220 kg"
+    }
+  ],
+  "bild": "../../assets/maschinen/m-avp3020.jpg",
+  "beliebt": false,
+  "reihenfolge": 230
+}

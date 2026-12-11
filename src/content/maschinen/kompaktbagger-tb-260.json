@@ -1,0 +1,26 @@
+{
+  "name": "Kompaktbagger TB 260",
+  "kategorie": "bagger",
+  "einsatz": "Kompaktbagger für Aushub und Geländemodellierung",
+  "status": "anfrage",
+  "preis_tag": 215,
+  "preis_woche": 755,
+  "preis_monat": 2200,
+  "technische_daten": [
+    {
+      "bezeichnung": "Eigengewicht",
+      "wert": "6.020 kg"
+    },
+    {
+      "bezeichnung": "Breite",
+      "wert": "2.000 mm"
+    },
+    {
+      "bezeichnung": "Grabtiefe",
+      "wert": "3.735 mm"
+    }
+  ],
+  "bild": "../../assets/maschinen/m-tb260.jpg",
+  "beliebt": false,
+  "reihenfolge": 90
+}

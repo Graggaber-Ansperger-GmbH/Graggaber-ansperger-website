@@ -1,0 +1,22 @@
+{
+  "name": "Wasserpumpe 400 V",
+  "kategorie": "strom",
+  "einsatz": "Leistungsstarke Pumpe für große Wassermengen",
+  "status": "anfrage",
+  "preis_tag": 45,
+  "preis_woche": 170,
+  "preis_monat": 540,
+  "technische_daten": [
+    {
+      "bezeichnung": "Leistung",
+      "wert": "2.100 l/min"
+    },
+    {
+      "bezeichnung": "Anschluss",
+      "wert": "4\" Kupplung A"
+    }
+  ],
+  "bild": "../../assets/maschinen/m-pumpe400.jpg",
+  "beliebt": false,
+  "reihenfolge": 520
+}

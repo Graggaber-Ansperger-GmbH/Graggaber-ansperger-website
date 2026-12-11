@@ -1,0 +1,29 @@
+{
+  "name": "Hydraulikhammer Huppi 402",
+  "kategorie": "zubehoer",
+  "einsatz": "Hammer für Beton und Fels am Bagger",
+  "status": "anfrage",
+  "preis_tag": 240,
+  "preis_woche": 645,
+  "preis_monat": 1890,
+  "technische_daten": [
+    {
+      "bezeichnung": "Eigengewicht",
+      "wert": "479 kg"
+    },
+    {
+      "bezeichnung": "Meißel",
+      "wert": "95 mm"
+    },
+    {
+      "bezeichnung": "Passend für",
+      "wert": "TB290"
+    },
+    {
+      "bezeichnung": "Mit Bagger gemietet",
+      "wert": "€ 160 / € 430 / € 1.260"
+    }
+  ],
+  "beliebt": false,
+  "reihenfolge": 670
+}

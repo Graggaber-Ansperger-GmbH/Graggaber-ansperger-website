@@ -1,0 +1,26 @@
+{
+  "name": "Kompaktbagger TB 250",
+  "kategorie": "bagger",
+  "einsatz": "Kompaktbagger für Kelleraushub und Geländearbeiten",
+  "status": "anfrage",
+  "preis_tag": 205,
+  "preis_woche": 700,
+  "preis_monat": 2050,
+  "technische_daten": [
+    {
+      "bezeichnung": "Eigengewicht",
+      "wert": "5.305 kg"
+    },
+    {
+      "bezeichnung": "Breite",
+      "wert": "1.840 mm"
+    },
+    {
+      "bezeichnung": "Grabtiefe",
+      "wert": "3.650 mm"
+    }
+  ],
+  "bild": "../../assets/maschinen/m-tb250.jpg",
+  "beliebt": false,
+  "reihenfolge": 80
+}

@@ -1,0 +1,26 @@
+{
+  "name": "Kompressor Atlas Copco XAS 77",
+  "kategorie": "strom",
+  "einsatz": "Druckluft für Abbau- und Aufbruchhämmer",
+  "status": "anfrage",
+  "preis_tag": 98,
+  "preis_woche": 310,
+  "preis_monat": 1000,
+  "technische_daten": [
+    {
+      "bezeichnung": "Betriebsdruck",
+      "wert": "7 bar"
+    },
+    {
+      "bezeichnung": "Leistung / Verbrauch",
+      "wert": "4,3 m³"
+    },
+    {
+      "bezeichnung": "Gewicht",
+      "wert": "860 kg"
+    }
+  ],
+  "bild": "../../assets/maschinen/m-xas77.jpg",
+  "beliebt": false,
+  "reihenfolge": 530
+}

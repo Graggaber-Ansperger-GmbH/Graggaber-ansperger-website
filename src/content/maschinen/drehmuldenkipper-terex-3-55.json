@@ -1,0 +1,26 @@
+{
+  "name": "Drehmuldenkipper Terex 3,55",
+  "kategorie": "transport",
+  "einsatz": "Dumper für Erde, Schotter und Bauschutt",
+  "status": "anfrage",
+  "preis_tag": 174,
+  "preis_woche": 530,
+  "preis_monat": 1565,
+  "technische_daten": [
+    {
+      "bezeichnung": "Nutzlast",
+      "wert": "3.500 kg"
+    },
+    {
+      "bezeichnung": "Breite",
+      "wert": "1.840 mm"
+    },
+    {
+      "bezeichnung": "Leistung",
+      "wert": "38,5 PS"
+    }
+  ],
+  "bild": "../../assets/maschinen/m-terex.jpg",
+  "beliebt": false,
+  "reihenfolge": 420
+}

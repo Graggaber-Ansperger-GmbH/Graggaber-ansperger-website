@@ -1,0 +1,22 @@
+[
+  {
+    "titel": "Hangsicherung – bewehrte Erde",
+    "text": "Sicherung eines Steilhangs mit bewehrter Erde.",
+    "bild": "hang-1"
+  },
+  {
+    "titel": "Felsabtrag",
+    "text": "Felsabtrag mit Bagger und Hammer, Aufbereitung vor Ort.",
+    "bild": "fels-1"
+  },
+  {
+    "titel": "Forstwegebau",
+    "text": "Neubau eines Forstwegs inklusive Transport.",
+    "bild": "forstweg-3"
+  },
+  {
+    "titel": "Steinmauer",
+    "text": "Natursteinmauer zur Hangsicherung.",
+    "bild": "mauer-2"
+  }
+]

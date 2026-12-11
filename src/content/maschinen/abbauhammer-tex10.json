@@ -1,0 +1,22 @@
+{
+  "name": "Abbauhammer TEX10",
+  "kategorie": "strom",
+  "einsatz": "Druckluft-Hammer für Abbrucharbeiten",
+  "status": "anfrage",
+  "preis_tag": 30,
+  "preis_woche": 100,
+  "preis_monat": 340,
+  "technische_daten": [
+    {
+      "bezeichnung": "Luftverbrauch",
+      "wert": "1,0 m³"
+    },
+    {
+      "bezeichnung": "Gewicht",
+      "wert": "10 kg"
+    }
+  ],
+  "bild": "../../assets/maschinen/m-tex10.jpg",
+  "beliebt": false,
+  "reihenfolge": 540
+}

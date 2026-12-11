@@ -1,0 +1,21 @@
+{
+  "name": "Palettengabel",
+  "kategorie": "radlader",
+  "einsatz": "Palettengabel für Radlader WA70 und WA80",
+  "status": "anfrage",
+  "preis_tag": 36,
+  "preis_woche": 65,
+  "preis_monat": 130,
+  "technische_daten": [
+    {
+      "bezeichnung": "Arbeitsbreite",
+      "wert": "1.200 mm"
+    },
+    {
+      "bezeichnung": "Passend für",
+      "wert": "WA70M / WA80M"
+    }
+  ],
+  "beliebt": false,
+  "reihenfolge": 180
+}

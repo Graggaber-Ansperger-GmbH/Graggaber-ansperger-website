@@ -1,0 +1,126 @@
+# Decap CMS – Pflege des Mietkatalogs und der Einstellungen
+# Anleitung: README.md, Abschnitt „Inhalte pflegen (CMS)“
+
+# ---------------------------------------------------------------------------
+# Anmeldung über DecapBridge (E-Mail + Passwort, kein GitHub-Konto nötig).
+# WICHTIG: Diesen Block nach dem Anlegen der Seite im DecapBridge-Dashboard
+# durch den dort erzeugten „backend“-Block ersetzen (Site-ID ist dort eingetragen).
+# ---------------------------------------------------------------------------
+backend:
+  name: git-gateway
+  repo: FIRMA/graggaber-ansperger-website   # GitHub-Organisation/Repository
+  branch: main
+  identity_url: https://auth.decapbridge.com/sites/DECAPBRIDGE-SITE-ID
+  gateway_url: https://gateway.decapbridge.com
+  commit_messages:
+    create: "Neu: {{collection}} „{{slug}}“ (von {{author-name}})"
+    update: "Geändert: {{collection}} „{{slug}}“ (von {{author-name}})"
+    delete: "Gelöscht: {{collection}} „{{slug}}“ (von {{author-name}})"
+    uploadMedia: "Bild hochgeladen: {{path}} (von {{author-name}})"
+    deleteMedia: "Bild gelöscht: {{path}} (von {{author-name}})"
+
+# Lokal testen ohne Anmeldung: `npx decap-server` starten, dann http://localhost:4321/admin/
+local_backend: true
+
+locale: de
+site_url: https://www.graggaber-ansperger.at
+display_url: https://www.graggaber-ansperger.at
+logo_url: /favicon.png
+
+# Standard-Ablage für Bilder (Maschinenbilder haben eine eigene Ablage, siehe unten)
+media_folder: src/assets/maschinen
+public_folder: ../../assets/maschinen
+
+slug:
+  encoding: ascii
+  clean_accents: true
+  sanitize_replacement: "-"
+
+collections:
+  - name: maschinen
+    label: Mietkatalog
+    label_singular: Maschine
+    description: "Status, Preise und Daten der Mietgeräte. Nach dem Speichern ist die Änderung in 1–2 Minuten auf der Website."
+    folder: src/content/maschinen
+    extension: json
+    format: json
+    create: true
+    delete: true
+    slug: "{{name}}"
+    preview_path: "baumaschinen-mieten/{{slug}}/"
+    identifier_field: name
+    summary: "{{name}} · {{status}}"
+    sortable_fields: [name, reihenfolge, status]
+    view_filters:
+      - { label: "Verfügbar", field: status, pattern: verfuegbar }
+      - { label: "Vermietet", field: status, pattern: vermietet }
+      - { label: "Auf Anfrage", field: status, pattern: anfrage }
+    view_groups:
+      - { label: Kategorie, field: kategorie }
+    editor:
+      preview: false
+    media_folder: /src/assets/maschinen
+    public_folder: ../../assets/maschinen
+    fields:
+      - { name: name, label: "Name", widget: string, hint: "z. B. „Minibagger TB 108“. Daraus entsteht bei neuen Maschinen die Adresse der Seite." }
+      - name: status
+        label: "Status"
+        widget: select
+        default: anfrage
+        options:
+          - { label: "Verfügbar", value: verfuegbar }
+          - { label: "Auf Anfrage", value: anfrage }
+          - { label: "Vermietet", value: vermietet }
+      - name: vermietet_bis
+        label: "Vermietet bis"
+        widget: datetime
+        required: false
+        format: "YYYY-MM-DD"
+        date_format: "DD.MM.YYYY"
+        time_format: false
+        hint: "Nur bei Status „Vermietet“ ausfüllen. Nach diesem Datum zeigt die Website automatisch „Auf Anfrage“."
+      - name: kategorie
+        label: "Kategorie"
+        widget: select
+        options:
+          - { label: "Bagger", value: bagger }
+          - { label: "Radlader", value: radlader }
+          - { label: "Verdichten", value: verdichten }
+          - { label: "Anhänger & Dumper", value: transport }
+          - { label: "Strom & Pumpen", value: strom }
+          - { label: "Anbaugeräte & Werkzeug", value: zubehoer }
+      - { name: einsatz, label: "Einsatzzweck (Kurzbeschreibung)", widget: string, hint: "Ein Satz, erscheint auf der Karte und in Google." }
+      - { name: preis_tag, label: "Preis pro Tag (€, zzgl. MwSt.)", widget: number, value_type: float, min: 0 }
+      - { name: preis_woche, label: "Preis pro Woche (€, zzgl. MwSt.)", widget: number, value_type: float, min: 0, required: false }
+      - { name: preis_monat, label: "Preis pro Monat (€, zzgl. MwSt.)", widget: number, value_type: float, min: 0, required: false }
+      - name: technische_daten
+        label: "Technische Daten"
+        label_singular: "Angabe"
+        widget: list
+        summary: "{{fields.bezeichnung}}: {{fields.wert}}"
+        fields:
+          - { name: bezeichnung, label: "Bezeichnung", widget: string, hint: "z. B. Eigengewicht" }
+          - { name: wert, label: "Wert", widget: string, hint: "z. B. 855 kg" }
+      - { name: bild, label: "Bild", widget: image, required: false, choose_url: false, hint: "JPG oder PNG, am besten 900 × 675 Pixel oder größer, Maschine freigestellt oder vor ruhigem Hintergrund." }
+      - { name: beliebt, label: "Auf der Startseite als „Beliebtes Gerät“ zeigen", widget: boolean, default: false }
+      - { name: reihenfolge, label: "Reihenfolge im Katalog", widget: number, value_type: int, default: 999, hint: "Kleinere Zahl = weiter vorne. Abstände in Zehnerschritten lassen Platz für neue Geräte." }
+
+  - name: einstellungen
+    label: Einstellungen
+    editor:
+      preview: false
+    files:
+      - name: allgemein
+        label: "Allgemein, Referenzen & Jobs"
+        file: src/data/einstellungen.json
+        fields:
+          - { name: whatsapp, label: "WhatsApp-Nummer", widget: string, hint: "Nur Ziffern mit Ländervorwahl, z. B. 4367600000000. Leer lassen oder [WHATSAPP-NUMMER], solange es keine gibt." }
+          - { name: referenzliste, label: "Referenzliste (Erdbau)", label_singular: "Referenz", widget: list, field: { name: eintrag, label: "Referenz", widget: string } }
+          - name: stellenangebote
+            label: "Stellenangebote"
+            label_singular: "Stelle"
+            widget: list
+            summary: "{{fields.titel}}"
+            fields:
+              - { name: titel, label: "Stellenbezeichnung", widget: string }
+              - { name: details, label: "Details", widget: string, hint: "z. B. Vollzeit · Führerschein C · ab € 2.800 brutto" }

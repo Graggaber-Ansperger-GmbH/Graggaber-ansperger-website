@@ -1,0 +1,26 @@
+{
+  "name": "Stampfer BT 65",
+  "kategorie": "verdichten",
+  "einsatz": "Stampfer für Gräben und Leitungen",
+  "status": "anfrage",
+  "preis_tag": 41,
+  "preis_woche": 110,
+  "preis_monat": 240,
+  "technische_daten": [
+    {
+      "bezeichnung": "Motor",
+      "wert": "Benzin 4-Takt"
+    },
+    {
+      "bezeichnung": "Arbeitsbreite",
+      "wert": "280 mm"
+    },
+    {
+      "bezeichnung": "Einsatzgewicht",
+      "wert": "68 kg"
+    }
+  ],
+  "bild": "../../assets/maschinen/m-bt65.jpg",
+  "beliebt": false,
+  "reihenfolge": 260
+}

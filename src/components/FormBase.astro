@@ -1,0 +1,14 @@
+---
+/** Netlify-Formular mit Spam-Schutz; Felder kommen über den Slot. */
+interface Props { name: string; subject: string; tel: string; telLabel: string }
+const { name, subject, tel, telLabel } = Astro.props;
+---
+<form class="inq" name={name} method="POST" action="/danke/" data-netlify="true" netlify-honeypot="bot-field" data-subject={subject} data-tel={tel} data-tel-label={telLabel} novalidate>
+  <input type="hidden" name="form-name" value={name}>
+  <input type="hidden" name="subject" data-remove-prefix value={subject}>
+  <p class="hp" aria-hidden="true"><label>Bitte leer lassen: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+  <slot />
+  <div class="full"><label class="consent"><input type="checkbox" name="Datenschutz" value="zugestimmt" required><span>Ich stimme zu, dass meine Angaben zur Bearbeitung der Anfrage verwendet werden. <a href="/datenschutz/">Datenschutz</a></span></label><div class="err">Bitte stimmen Sie zu.</div></div>
+  <div class="full"><button class="btn btn-a" type="submit">Anfrage senden</button></div>
+  <div class="form-ok" role="status" aria-live="polite"></div>
+</form>

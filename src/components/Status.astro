@@ -1,0 +1,8 @@
+---
+import { fmtDate, ph, type Maschine } from "../lib/site";
+interface Props { m: Maschine }
+const { status, vermietet_bis } = Astro.props.m.data;
+---
+{status === "verfuegbar" && <span class="status verfuegbar">Verfügbar</span>}
+{status === "vermietet" && <span class="status vermietet" data-bis={vermietet_bis?.slice(0, 10)}>Vermietet bis <Fragment set:html={ph(vermietet_bis ? fmtDate(vermietet_bis) : "[DATUM]")} /></span>}
+{status === "anfrage" && <span class="status anfrage">Auf Anfrage</span>}

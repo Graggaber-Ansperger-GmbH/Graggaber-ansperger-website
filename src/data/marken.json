@@ -1,0 +1,535 @@
+[
+  {
+    "kategorie": "Bier",
+    "marken": [
+      {
+        "name": "Puntigamer",
+        "logo": "0-Puntigamer"
+      },
+      {
+        "name": "Paulaner",
+        "logo": "0-paulaner"
+      },
+      {
+        "name": "Hofbräu Kaltenhausen",
+        "logo": "0-Hofbr_u-Kaltenhausen"
+      },
+      {
+        "name": "Gösser",
+        "logo": "0-Goesser"
+      },
+      {
+        "name": "Heineken",
+        "logo": "0-Heineken"
+      },
+      {
+        "name": "Desperados",
+        "logo": "0-Desperados"
+      },
+      {
+        "name": "Beck's",
+        "logo": "0-becks"
+      },
+      {
+        "name": "Schlossgold",
+        "logo": "0-Schlossgold"
+      },
+      {
+        "name": "Zipfer",
+        "logo": "0-Zipfer"
+      },
+      {
+        "name": "Kaiser",
+        "logo": "0-Kaiser"
+      },
+      {
+        "name": "Schützenbräu",
+        "logo": "0-Schuetzenbraeu"
+      },
+      {
+        "name": "Reininghaus",
+        "logo": "0-Reininghaus"
+      },
+      {
+        "name": "Franziskaner",
+        "logo": "0-Franziskaner"
+      },
+      {
+        "name": "Schladminger",
+        "logo": "0-schladminger"
+      },
+      {
+        "name": "Corona",
+        "logo": "0-Corona"
+      },
+      {
+        "name": "Schneider Weisse",
+        "logo": "0-schneider"
+      },
+      {
+        "name": "Kilkenny",
+        "logo": "0-Kilkenny"
+      },
+      {
+        "name": "Maisel & Friends",
+        "logo": "0-maiselandfriends"
+      },
+      {
+        "name": "Ayinger",
+        "logo": "0-ayinger"
+      },
+      {
+        "name": "Wieselburger",
+        "logo": "0-Wieselburger-Bier"
+      },
+      {
+        "name": "Edelweiss",
+        "logo": "0-Edelweiss"
+      },
+      {
+        "name": "Die Weisse",
+        "logo": "0-die-weisse"
+      }
+    ]
+  },
+  {
+    "kategorie": "Alkoholfrei",
+    "marken": [
+      {
+        "name": "Thomas Henry",
+        "logo": "1-thomas_henry"
+      },
+      {
+        "name": "Sprite",
+        "logo": "1-Sprite"
+      },
+      {
+        "name": "Schweppes",
+        "logo": "1-Schweppes"
+      },
+      {
+        "name": "Schartner Bombe",
+        "logo": "1-Schartner-Bombe"
+      },
+      {
+        "name": "Römerquelle",
+        "logo": "1-R_merquelle"
+      },
+      {
+        "name": "Red Bull",
+        "logo": "1-red_bull_eps-converted_0"
+      },
+      {
+        "name": "Pago",
+        "logo": "1-Pago"
+      },
+      {
+        "name": "Mezzo Mix",
+        "logo": "1-Mezzo_mix"
+      },
+      {
+        "name": "Nestea",
+        "logo": "1-Nestea"
+      },
+      {
+        "name": "Lipton Eistee",
+        "logo": "1-Lipton-Eistee"
+      },
+      {
+        "name": "Kombucha",
+        "logo": "1-Kombucha"
+      },
+      {
+        "name": "Gasteiner",
+        "logo": "1-Gasteiner"
+      },
+      {
+        "name": "Frucade",
+        "logo": "1-Frucade"
+      },
+      {
+        "name": "Fever-Tree",
+        "logo": "1-FeverTree"
+      },
+      {
+        "name": "Fentimans",
+        "logo": "1-Fentimens"
+      },
+      {
+        "name": "Fanta",
+        "logo": "1-Fanta"
+      },
+      {
+        "name": "Coca-Cola",
+        "logo": "1-Coca_Cola"
+      },
+      {
+        "name": "Cappy",
+        "logo": "1-Cappy"
+      },
+      {
+        "name": "Almdudler",
+        "logo": "1-Almdudler"
+      }
+    ]
+  },
+  {
+    "kategorie": "Wein",
+    "marken": [
+      {
+        "name": "Vinion",
+        "logo": "2-Vinion"
+      },
+      {
+        "name": "Tschermonegg",
+        "logo": "2-tschermonegg"
+      },
+      {
+        "name": "Strauss",
+        "logo": "2-strauss"
+      },
+      {
+        "name": "Schneeberger",
+        "logo": "2-Schneeberger-Weingut"
+      },
+      {
+        "name": "Sabathi",
+        "logo": "2-Sabathi"
+      },
+      {
+        "name": "Nigl",
+        "logo": "2-nigl"
+      },
+      {
+        "name": "Paul Achs",
+        "logo": "2-Paul-Achs"
+      },
+      {
+        "name": "Eschenhof Holzer",
+        "logo": "2-Eschenhof-Holzer_Logo"
+      },
+      {
+        "name": "Pöckl",
+        "logo": "2-poeckl"
+      },
+      {
+        "name": "Moser Gols",
+        "logo": "2-Moser-Weine-Gols"
+      }
+    ]
+  },
+  {
+    "kategorie": "Sekt & Champagner",
+    "marken": [
+      {
+        "name": "Cinzano",
+        "logo": "3-CINZANO"
+      },
+      {
+        "name": "Martini",
+        "logo": "3-martini"
+      },
+      {
+        "name": "Vinion",
+        "logo": "3-Vinion"
+      },
+      {
+        "name": "Terra Serena",
+        "logo": "3-terra_serena"
+      },
+      {
+        "name": "Veuve Clicquot",
+        "logo": "3-veuve_cliquot"
+      },
+      {
+        "name": "Schneeberger",
+        "logo": "3-Schneeberger-Weingut"
+      },
+      {
+        "name": "Schlumberger",
+        "logo": "3-Schlumberger"
+      },
+      {
+        "name": "Moët & Chandon",
+        "logo": "3-moet"
+      },
+      {
+        "name": "Krug",
+        "logo": "3-krug"
+      },
+      {
+        "name": "Dom Pérignon",
+        "logo": "3-dom-perignon"
+      },
+      {
+        "name": "Moser Gols",
+        "logo": "3-Moser-Weine-Gols"
+      },
+      {
+        "name": "Nymphenburg",
+        "logo": "3-nymphenburg"
+      }
+    ]
+  },
+  {
+    "kategorie": "Gin & Tequila",
+    "marken": [
+      {
+        "name": "Sierra",
+        "logo": "4-Sierra-Tequilla"
+      },
+      {
+        "name": "Sauza",
+        "logo": "4-Sauza-Tequilla"
+      },
+      {
+        "name": "Olmeca",
+        "logo": "4-Olmeca-Tequilla"
+      },
+      {
+        "name": "Hendrick's",
+        "logo": "4-Hendricks-Gin"
+      },
+      {
+        "name": "Bombay Sapphire",
+        "logo": "4-Bombay-Gin"
+      },
+      {
+        "name": "Bulldog",
+        "logo": "4-Bulldog-Gin"
+      },
+      {
+        "name": "Camino Real",
+        "logo": "4-Camino-Real-Tequila"
+      },
+      {
+        "name": "Gordon's",
+        "logo": "4-Gordons-Gin"
+      },
+      {
+        "name": "Brockmans",
+        "logo": "4-brockmans-Gin"
+      }
+    ]
+  },
+  {
+    "kategorie": "Rum",
+    "marken": [
+      {
+        "name": "Stroh",
+        "logo": "5-Stroh"
+      },
+      {
+        "name": "Spitz",
+        "logo": "5-Spitz-Rum"
+      },
+      {
+        "name": "Ron Zacapa",
+        "logo": "5-Ron-Zacape-Rum401850"
+      },
+      {
+        "name": "Barceló",
+        "logo": "5-Ron-Barcelo-Rum"
+      },
+      {
+        "name": "Plantation",
+        "logo": "5-Plantation-Barbados"
+      },
+      {
+        "name": "Myers's",
+        "logo": "5-Myers-Rum"
+      },
+      {
+        "name": "Captain Morgan",
+        "logo": "5-Captain-Morgan"
+      },
+      {
+        "name": "Havana Club",
+        "logo": "5-Havanna-Rum"
+      },
+      {
+        "name": "Coruba",
+        "logo": "5-Coruba-Rum"
+      },
+      {
+        "name": "Cane Run",
+        "logo": "5-Cane-Rum"
+      },
+      {
+        "name": "Bacardi",
+        "logo": "5-Bacardi"
+      }
+    ]
+  },
+  {
+    "kategorie": "Schnaps",
+    "marken": [
+      {
+        "name": "Hödlhof",
+        "logo": "6-H_dlhof"
+      },
+      {
+        "name": "Calvados Boulard",
+        "logo": "6-Calvados"
+      },
+      {
+        "name": "Bauer",
+        "logo": "6-Bauer"
+      },
+      {
+        "name": "Francoli",
+        "logo": "6-Grappa-Francoli"
+      },
+      {
+        "name": "Freihof",
+        "logo": "6-Freihof"
+      }
+    ]
+  },
+  {
+    "kategorie": "Whiskey & Cognac",
+    "marken": [
+      {
+        "name": "Tullamore Dew",
+        "logo": "7-Tullamore-Dew"
+      },
+      {
+        "name": "Talisker",
+        "logo": "7-Talisker-Sky"
+      },
+      {
+        "name": "Rémy Martin",
+        "logo": "7-Remy-Martin382624"
+      },
+      {
+        "name": "Pisco Control",
+        "logo": "7-Pisco-Control"
+      },
+      {
+        "name": "Oban",
+        "logo": "7-Oban-West"
+      },
+      {
+        "name": "Metaxa",
+        "logo": "7-Metaxa"
+      },
+      {
+        "name": "Lagavulin",
+        "logo": "7-Lagavulin361747"
+      },
+      {
+        "name": "Johnnie Walker",
+        "logo": "7-Johnnie-Walker"
+      },
+      {
+        "name": "Jim Beam",
+        "logo": "7-Jim_Beam"
+      },
+      {
+        "name": "Jameson",
+        "logo": "7-Jameson"
+      },
+      {
+        "name": "Jack Daniel's",
+        "logo": "7-jackDaniels"
+      },
+      {
+        "name": "Hennessy",
+        "logo": "7-Hennessy-Cognac"
+      },
+      {
+        "name": "Glenmorangie",
+        "logo": "7-Glenmorangie"
+      },
+      {
+        "name": "Glenfiddich",
+        "logo": "7-Glennfiddich346753"
+      },
+      {
+        "name": "Four Roses",
+        "logo": "7-Four-roses"
+      },
+      {
+        "name": "Chivas Regal",
+        "logo": "7-Chivas-regal"
+      },
+      {
+        "name": "Canadian Club",
+        "logo": "7-Canadian-Club"
+      },
+      {
+        "name": "Bunnahabain",
+        "logo": "7-Bunnahabain"
+      },
+      {
+        "name": "Bowmore",
+        "logo": "7-bowmore"
+      },
+      {
+        "name": "Ballantine's",
+        "logo": "7-Ballantines_better"
+      },
+      {
+        "name": "Bouchet",
+        "logo": "7-Bouchet-vsop"
+      },
+      {
+        "name": "Asbach",
+        "logo": "7-Asbach"
+      },
+      {
+        "name": "Ardbeg",
+        "logo": "7-Ardbeg"
+      }
+    ]
+  },
+  {
+    "kategorie": "Wodka",
+    "marken": [
+      {
+        "name": "Stolichnaya",
+        "logo": "8-stoli"
+      },
+      {
+        "name": "Skyy",
+        "logo": "8-Skyy-Wodka250885"
+      },
+      {
+        "name": "Russian Standard",
+        "logo": "8-Russian-Standard-original-Wodka"
+      },
+      {
+        "name": "Puschkin",
+        "logo": "8-Puschkin-Wodka"
+      },
+      {
+        "name": "Moskovskaya",
+        "logo": "8-Moskovskaya-Wodka"
+      },
+      {
+        "name": "Grey Goose",
+        "logo": "8-greygoose"
+      },
+      {
+        "name": "Eristoff",
+        "logo": "8-Eristoff"
+      },
+      {
+        "name": "Belvedere",
+        "logo": "8-belvedere-vodka-5C36D8CDD7"
+      },
+      {
+        "name": "Absolut",
+        "logo": "8-Absolut_Vodka-3244BFB46E"
+      },
+      {
+        "name": "Exakt",
+        "logo": "8-Exakt-Wodka"
+      },
+      {
+        "name": "Finlandia",
+        "logo": "8-Finlandia-Wodka"
+      }
+    ]
+  }
+]

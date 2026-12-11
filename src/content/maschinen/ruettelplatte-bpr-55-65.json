@@ -1,0 +1,26 @@
+{
+  "name": "Rüttelplatte BPR 55/65",
+  "kategorie": "verdichten",
+  "einsatz": "Schwere Rüttelplatte für Schotter und Unterbau",
+  "status": "anfrage",
+  "preis_tag": 87,
+  "preis_woche": 225,
+  "preis_monat": 645,
+  "technische_daten": [
+    {
+      "bezeichnung": "Motor",
+      "wert": "Diesel"
+    },
+    {
+      "bezeichnung": "Arbeitsbreite",
+      "wert": "680 mm"
+    },
+    {
+      "bezeichnung": "Einsatzgewicht",
+      "wert": "480 kg"
+    }
+  ],
+  "bild": "../../assets/maschinen/m-bpr5565.jpg",
+  "beliebt": false,
+  "reihenfolge": 240
+}

@@ -1,0 +1,147 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Img from "../../components/Img.astro";
+import MachineCard from "../../components/MachineCard.astro";
+import FormBase from "../../components/FormBase.astro";
+import { CAT_IMG, KATEGORIEN, SITE_URL, machineUrl } from "../../lib/site";
+import { allMachines } from "../../lib/counts";
+
+const machines = await allMachines();
+const tr = machines.find((m) => m.id === "minibagger-tb-210r");
+const FAQ: [string, string][] = [
+  ["Wann sollte ich reservieren?", "So früh wie möglich. Mit einer rechtzeitigen Buchung ist das gewünschte Gerät zum vereinbarten Zeitpunkt verfügbar und Sie können ohne Wartezeit starten."],
+  ["Was muss ich beim Mietende beachten?", "Bitte teilen Sie uns das Mietende rechtzeitig mit. So können wir die Abholung und den nächsten Mieter planen."],
+  ["Womit transportiere ich die Maschine selbst?", "Wählen Sie ein passendes Transportgerät – Anhänger oder LKW –, damit die Maschine sicher ankommt. Unsere PKW-Anhänger können Sie dazumieten; dafür ist der Führerschein E zu B oder CE erforderlich. Gerne liefern wir die Maschine auch."],
+  ["Kann ich Zubehör dazu mieten?", "Ja. Bestellen Sie Anbaugeräte und Werkzeuge am besten gleich bei der Reservierung mit, damit zum Start alles bereit ist."],
+  ["Kann ich als Privatperson mieten?", "[ANTWORT bestätigen]"],
+  ["Bekomme ich eine Einweisung?", "Bei Bedarf weisen wir Sie bzw. Ihr Personal gegen Kostenersatz in die Maschine ein."],
+];
+const faqDone = FAQ.filter(([, a]) => !a.startsWith("["));
+---
+<Layout
+  title="Bagger mieten Lungau | Baumaschinen mieten in Unternberg"
+  description="Bagger mieten im Lungau: Minibagger, Radlader, Walzen, Rüttelplatten, Anhänger, Aggregate und Pumpen beim Lungauer Baumaschinenverleih in Unternberg – Preise pro Tag, Woche und Monat."
+  world="bv" sub="bv" top="mieten"
+  crumbs={[["Baumaschinen mieten", "/baumaschinen-mieten/"]]}
+  schema={[
+    {
+      "@type": "ItemList",
+      name: "Mietkatalog Lungauer Baumaschinenverleih",
+      numberOfItems: machines.length,
+      itemListElement: machines.map((m, i) => ({ "@type": "ListItem", position: i + 1, name: m.data.name, url: SITE_URL + machineUrl(m) })),
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: faqDone.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+    },
+  ]}
+>
+  <div class="phero">
+    <div class="wrap">
+      <div>
+        <h1 class="d1">Baumaschinen mieten.</h1>
+        <p class="lede">Für Baufirmen, Handwerker, Landwirte und Privatpersonen. Maschine wählen, anfragen, loslegen.</p>
+        <div class="btns"><a class="btn btn-a" href="#katalog">Zum Mietkatalog</a><a class="btn btn-line" href="tel:+4367683977100">+43 676 83 977 100</a></div>
+        <p class="small" style="margin-top:22px">Mo–Fr 7–12 und 13–17 Uhr · Gewerbegebiet 97, Unternberg</p>
+      </div>
+      <a class="stage" data-stage href={tr ? machineUrl(tr) : "#katalog"} aria-label="Minibagger TB 210R ansehen" style="text-decoration:none">
+        <span class="disc"></span>
+        <div class="obj"><Img k="cut-tb210r" alt="Minibagger TB 210R" size="half" eager style="width:72%;margin:0 auto" /></div>
+      </a>
+    </div>
+  </div>
+
+  <section class="sec bg-stone" id="katalog">
+    <div class="wrap">
+      <h2 class="d2" style="margin-bottom:12px">Welche Maschine brauchen Sie?</h2>
+      <p class="lede" style="margin-bottom:40px">Alle Preise zzgl. MwSt.</p>
+      <div class="cats" role="group" aria-label="Kategorie wählen" id="filters">
+        {[{ id: "alle", label: "Alle" }, ...KATEGORIEN].map((k) => {
+          const n = k.id === "alle" ? machines.length : machines.filter((m) => m.data.kategorie === k.id).length;
+          const ic = CAT_IMG[k.id];
+          return (
+            <button class="cat" type="button" data-kat={k.id} aria-pressed={k.id === "alle" ? "true" : "false"}>
+              <span class="ci">{ic ? <Img k={ic} size="logo" /> : <span class="all"><i></i><i></i><i></i><i></i></span>}</span>
+              <span>{k.label}</span><small>{n} Geräte</small>
+            </button>
+          );
+        })}
+      </div>
+      <div class="pgrid" id="catalog">{machines.map((m) => <MachineCard m={m} />)}</div>
+    </div>
+  </section>
+
+  <section class="sec" id="ablauf">
+    <div class="wrap">
+      <h2 class="d2" style="margin-bottom:48px">Mieten in drei Schritten.</h2>
+      <div class="steps" style="--a:var(--orange)">
+        <div style="background:var(--stone)"><h3 class="h4">Maschine anfragen</h3><p>Wählen Sie Ihre Maschine im Katalog und schicken Sie uns Ihren Wunschtermin – oder rufen Sie an.</p></div>
+        <div style="background:var(--stone)"><h3 class="h4">Bestätigung erhalten</h3><p>Wir prüfen die Verfügbarkeit und melden uns mit Termin und Preis.</p></div>
+        <div style="background:var(--stone)"><h3 class="h4">Abholen oder liefern lassen</h3><p>Sie holen die Maschine in Unternberg ab oder wir liefern sie zur Baustelle.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec bg-stone" id="transport">
+    <div class="wrap two">
+      <div>
+        <h2 class="d3" style="margin-bottom:16px">Transportpauschalen</h2>
+        <p class="muted">Gilt für das Ortsgebiet im Raum Lungau und die nähere Umgebung. Für Bergstraßen, Almen und weitere Strecken erstellen wir ein eigenes Angebot.</p>
+        <table class="tbl">
+          <tr><td>bis 3 t<small>pro Abholung oder Zustellung</small></td><td>€ 65</td></tr>
+          <tr><td>3 t – 6 t<small>pro Abholung oder Zustellung</small></td><td>€ 88</td></tr>
+          <tr><td>6 t – 9 t<small>pro Abholung oder Zustellung</small></td><td>€ 110</td></tr>
+          <tr><td>über 9 t<small>pro Stunde, nach Aufwand</small></td><td>€ 130</td></tr>
+          <tr><td>Mietanhänger für PKW<small>einmalig bei Selbstabholung</small></td><td>€ 35</td></tr>
+        </table>
+        <p class="small" style="margin-top:12px">Preise zzgl. MwSt.</p>
+      </div>
+      <div>
+        <h2 class="d3" style="margin-bottom:16px">Mietbedingungen in Kürze</h2>
+        <ul class="checks">
+          <li>Alle Preise zzgl. Mehrwertsteuer.</li>
+          <li>Der Mietpreis gilt für max. 8 Betriebsstunden pro Arbeitstag.</li>
+          <li>Bis zum 4. Miettag gilt der Tagessatz, ab dem 5. der Wochensatz, ab dem 20. der Monatssatz.</li>
+          <li>Treibstoff, Transport, Versicherung und Einschulung sind nicht im Mietpreis enthalten.</li>
+          <li>Der Mieter braucht eine Versicherung, die alle Risiken abdeckt.</li>
+          <li>Mietvertragsgebühr: 1 % des Mietzinses.</li>
+        </ul>
+        <a class="tlink" href="/baumaschinen-mieten/mietbedingungen/" style="margin-top:22px">Vollständige Mietbedingungen</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="faq">
+    <div class="wrap" style="max-width:900px">
+      <h2 class="d2" style="margin-bottom:32px">Häufige Fragen.</h2>
+      {FAQ.map(([q, a]) => (
+        <details><summary>{q}</summary><p>{a.startsWith("[") ? <span class="ph">{a}</span> : a}</p></details>
+      ))}
+    </div>
+  </section>
+
+  <section class="sec bg-stone" id="miet-anfrage">
+    <div class="wrap formwrap">
+      <div>
+        <h2 class="d2" style="margin-bottom:20px">Maschine anfragen.</h2>
+        <p class="lede">Wir melden uns schnellstmöglich mit Verfügbarkeit und Preis.</p>
+        <div class="contactcard"><p><b>Lungauer Baumaschinenverleih</b></p><p>Gewerbegebiet 97, 5585 Unternberg</p><p><a href="tel:+4367683977100">+43 676 83 977 100</a></p><p>info@lungauer-baumaschinenverleih.at</p></div>
+      </div>
+      <FormBase name="mietanfrage" subject="Mietanfrage" tel="+4367683977100" telLabel="+43 676 83 977 100">
+        <div class="fld full"><label for="m-masch">Maschine</label><select id="m-masch" name="Maschine" required>
+          <option value="">Bitte wählen</option>
+          {KATEGORIEN.map((k) => (
+            <optgroup label={k.label}>{machines.filter((m) => m.data.kategorie === k.id).map((m) => <option>{m.data.name}</option>)}</optgroup>
+          ))}
+          <option>Sonstiges / Beratung gewünscht</option>
+        </select><div class="err">Bitte wählen Sie eine Maschine.</div></div>
+        <div class="fld"><label for="m-name">Name</label><input id="m-name" name="Name" autocomplete="name" required><div class="err">Bitte geben Sie Ihren Namen an.</div></div>
+        <div class="fld"><label for="m-tel">Telefon</label><input id="m-tel" name="Telefon" type="tel" autocomplete="tel" required><div class="err">Bitte geben Sie eine Telefonnummer an.</div></div>
+        <div class="fld"><label for="m-von">Mietbeginn</label><input id="m-von" name="Von" type="date" required><div class="err">Bitte wählen Sie ein Datum.</div></div>
+        <div class="fld"><label for="m-bis">Mietende</label><input id="m-bis" name="Bis" type="date" required><div class="err">Bitte wählen Sie ein Datum.</div></div>
+        <div class="fld full"><label for="m-trans">Transport</label><select id="m-trans" name="Transport"><option>Ich hole selbst ab</option><option>Bitte liefern</option></select></div>
+        <div class="fld full"><label for="m-msg">Nachricht (optional)</label><textarea id="m-msg" name="Nachricht" placeholder="z. B. Einsatzort, Art der Arbeiten, gewünschtes Zubehör"></textarea></div>
+      </FormBase>
+    </div>
+  </section>
+</Layout>

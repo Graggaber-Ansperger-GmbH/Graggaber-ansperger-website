@@ -1,0 +1,26 @@
+{
+  "name": "Kettenbagger Kobelco SK140",
+  "kategorie": "bagger",
+  "einsatz": "Kurzheckbagger für große Baustellen mit wenig Platz",
+  "status": "anfrage",
+  "preis_tag": 379,
+  "preis_woche": 1250,
+  "preis_monat": 3490,
+  "technische_daten": [
+    {
+      "bezeichnung": "Eigengewicht",
+      "wert": "16.500 kg"
+    },
+    {
+      "bezeichnung": "Breite",
+      "wert": "2.590 mm"
+    },
+    {
+      "bezeichnung": "Grabtiefe",
+      "wert": "5.520 mm"
+    }
+  ],
+  "bild": "../../assets/maschinen/m-sk140.jpg",
+  "beliebt": false,
+  "reihenfolge": 120
+}

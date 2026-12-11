@@ -1,0 +1,18 @@
+{
+  "name": "Baulaser Rugby 810",
+  "kategorie": "zubehoer",
+  "einsatz": "Höhen und Gefälle genau einmessen",
+  "status": "anfrage",
+  "preis_tag": 51,
+  "preis_woche": 150,
+  "preis_monat": 460,
+  "technische_daten": [
+    {
+      "bezeichnung": "Lieferumfang",
+      "wert": "mit Akku, Ladegerät und Empfänger in PVC-Box"
+    }
+  ],
+  "bild": "../../assets/maschinen/m-rugby.jpg",
+  "beliebt": false,
+  "reihenfolge": 700
+}

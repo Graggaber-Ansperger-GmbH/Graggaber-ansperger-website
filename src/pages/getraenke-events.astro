@@ -1,0 +1,115 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Img from "../components/Img.astro";
+import Marquee from "../components/Marquee.astro";
+import FormBase from "../components/FormBase.astro";
+import marken from "../data/marken.json";
+import { brandCount } from "../lib/counts";
+
+const PAKETE: [string, string, string][] = [["Gartenparty", "s-pool", "[PAKETINHALT]"], ["Hochzeit", "s-hochzeit2", "[PAKETINHALT]"], ["Vereinsfest", "s-prost", "[PAKETINHALT]"]];
+const INVENTAR = ["Festgarnituren", "Stehtische", "Festkühlschränke", "Festkühler", "Schankwagen", "Glühweinkocher", "Gläser", "Plastikbecher", "Thermobecher", "Serviertassen", "Festleuchten", "Durchlauferhitzer", "Stabportionierer", "Mischgas", "Bieröffner", "Aschenbecher", "Blöcke", "Transparente"];
+const ANLAESSE = ["Gartenparty", "Hochzeit", "Geburtstag", "Vereinsfest", "Veranstaltung / Event", "Gastronomie / Hotel – laufende Lieferung", "Sonstiges"];
+---
+<Layout
+  title="Getränkeservice Lungau | Getränke & Leihinventar für Feste"
+  description={`Getränkeservice Lungau: wöchentliche Getränkelieferung für Gastronomie und Hotels, über ${brandCount} Getränkemarken, Leihinventar und Eventpakete für Feste, Hochzeiten und Vereine – aus Unternberg.`}
+  world="gs" sub="gs" top="getraenke" themeColor="#FFED00"
+  crumbs={[["Getränke & Events", "/getraenke-events/"]]}
+>
+  <div class="fhero">
+    <Img k="s-zapfen" size="full" eager data-parallax />
+    <div class="tc">
+      <h1 class="d1" style="color:var(--yellow)">Getränke &amp; Events.</h1>
+      <p class="sub">Wöchentliche Lieferung für Gastronomie und Hotels – und alles, was Sie für Ihr Fest brauchen.</p>
+      <div class="btns center"><a class="btn" style="background:var(--yellow);color:#111" href="#fest-anfrage">Fest anfragen</a><a class="btn btn-line" href="tel:+436474242116">+43 6474 2421-16</a></div>
+    </div>
+    <span class="symb">Symbolfoto</span>
+  </div>
+
+  <section class="logoband" aria-label="Getränkemarken">
+    <p class="center small" style="margin-bottom:22px">Über <span>{brandCount}</span> Marken im Sortiment</p>
+    <Marquee row={0} />
+    <Marquee row={1} class="rev" />
+  </section>
+
+  <section class="sec" id="gastro">
+    <div class="wrap">
+      <h2 class="d2 center" style="margin-bottom:56px">Wobei dürfen wir helfen?</h2>
+      <div class="icards">
+        <a class="icard" href="#fest-anfrage" data-anlass="Gastronomie / Hotel – laufende Lieferung"><Img k="s-alm" /><div class="ic-t"><h3 class="d3">Gastronomie &amp; Hotels</h3><p>Einmal pro Woche liefern wir Getränke und Inventar – vom Lungau bis zur Turracher Höhe.</p><span class="tlink" style="color:#fff">Lieferung anfragen</span></div><span class="symb">Symbolfoto</span></a>
+        <a class="icard" href="#eventpakete"><Img k="s-garten" /><div class="ic-t"><h3 class="d3">Privat &amp; Feste</h3><p>Geburtstag, Gartenparty oder Hochzeit: Getränke und Ausstattung aus einer Hand.</p><span class="tlink" style="color:#fff">Eventpakete ansehen</span></div><span class="symb">Symbolfoto</span></a>
+        <a class="icard" href="#leihinventar"><Img k="s-verein" /><div class="ic-t"><h3 class="d3">Vereine &amp; Events</h3><p>Zeltfest, Vereinsfeier oder Firmenveranstaltung: Wir planen die Getränke mit Ihnen.</p><span class="tlink" style="color:#fff">Leihinventar ansehen</span></div><span class="symb">Symbolfoto</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec bg-yellow">
+    <div class="wrap split2">
+      <div>
+        <h2 class="d1">Jede Woche unterwegs.</h2>
+        <p class="lede" style="color:#222;margin:24px 0 32px">Von Unternberg aus beliefern wir Groß- und Kleinkunden in Gastronomie und Hotellerie.</p>
+        <ol class="route"><li>Lungau</li><li>Katschberg</li><li>Obertauern</li><li>Steiermark bis zur Turracher Höhe</li></ol>
+      </div>
+      <figure class="roundimg"><Img k="gp-getraenke" alt="Liefer-LKW des Lungauer Getränkeservice" size="half" /></figure>
+    </div>
+  </section>
+
+  <section class="sec" id="eventpakete">
+    <div class="wrap">
+      <h2 class="d2 center" style="margin-bottom:12px">Eventpakete.</h2>
+      <p class="lede center" style="margin:0 auto 56px">Getränke und Leihinventar im Paket – angepasst an Ihre Personenzahl.</p>
+      <div class="pk3">
+        {PAKETE.map(([titel, bild, inhalt]) => (
+          <article><div class="pk-img"><Img k={bild} /><span class="symb">Symbolfoto</span></div><h3 class="d3">{titel}</h3><p>{inhalt.startsWith("[") ? <span class="ph">{inhalt}</span> : inhalt}</p><div class="pk-foot"><b>Preis auf Anfrage</b><a class="btn btn-sm" style="background:#111;color:var(--yellow)" href="#fest-anfrage" data-anlass={titel}>Anfragen</a></div></article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec bg-stone" id="leihinventar">
+    <div class="wrap">
+      <h2 class="d2 center" style="margin-bottom:12px">Leihinventar.</h2>
+      <p class="lede center" style="margin:0 auto 56px">Alles, was Ihr Fest braucht – zum Ausleihen.</p>
+      <div class="inv2">
+        <figure class="iv-a"><Img k="s-kuehl" size="half" /><figcaption><b>Festkühlschränke</b>und Kühlanhänger</figcaption><span class="symb">Symbolfoto</span></figure>
+        <figure class="iv-b"><Img k="s-gluehwein" /><figcaption><b>Glühweinkocher</b>für Advent und Winterfeste</figcaption><span class="symb">Symbolfoto</span></figure>
+        <figure class="iv-c"><Img k="s-bier" /><figcaption><b>Schankwagen &amp; Gläser</b>frisch gezapft</figcaption><span class="symb">Symbolfoto</span></figure>
+        <figure class="iv-d"><Img k="cut-kuehl" alt="Kühlanhänger des Lungauer Getränkeservice" style="object-fit:contain;padding:10%;background:#fff" /><figcaption style="color:var(--ink);background:none"><b>Kühlanhänger</b>4,66 × 2,36 m</figcaption></figure>
+      </div>
+      <ul class="invlist">{INVENTAR.map((i) => <li>{i}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="sec" id="sortiment">
+    <div class="wrap">
+      <h2 class="d2 center" style="margin-bottom:12px">Unsere Marken.</h2>
+      <p class="lede center" style="margin:0 auto 40px">Von heimischem Bier bis zum Champagner.</p>
+      <div class="tabs" role="tablist" id="brand-tabs">
+        {marken.map((k, i) => <button type="button" role="tab" aria-selected={i === 0 ? "true" : "false"} data-bt={i}>{k.kategorie}</button>)}
+      </div>
+      {marken.map((k, i) => (
+        <div class="brandgrid" role="tabpanel" data-bp={i} hidden={i !== 0}>
+          {k.marken.map((m, j) => <span class="lg" style={`animation-delay:${Math.min(j, 20) * 25}ms`}><Img k={`b/${m.logo}`} alt={m.name} size="logo" /></span>)}
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="sec bg-stone" id="fest-anfrage">
+    <div class="wrap formwrap">
+      <div>
+        <h2 class="d2" style="margin-bottom:20px">Fest oder Lieferung anfragen.</h2>
+        <p class="lede">Anlass, Termin und Personenzahl genügen – wir schicken Ihnen ein Angebot.</p>
+        <div class="contactcard"><p><b>Lungauer Getränkeservice</b></p><p>Gewerbegebiet 97, 5585 Unternberg</p><p><a href="tel:+436474242116">+43 6474 2421-16</a> · office@luges.at</p><p style="margin-top:12px">Vertrieb &amp; Verkauf: Markus Ammer</p></div>
+      </div>
+      <FormBase name="getraenke-anfrage" subject="Anfrage Getränke & Events" tel="+436474242116" telLabel="+43 6474 2421-16">
+        <div class="fld"><label for="g-name">Name</label><input id="g-name" name="Name" autocomplete="name" required><div class="err">Bitte geben Sie Ihren Namen an.</div></div>
+        <div class="fld"><label for="g-tel">Telefon</label><input id="g-tel" name="Telefon" type="tel" autocomplete="tel" required><div class="err">Bitte geben Sie eine Telefonnummer an.</div></div>
+        <div class="fld full"><label for="g-anlass">Anlass</label><select id="g-anlass" name="Anlass" required><option value="">Bitte wählen</option>{ANLAESSE.map((a) => <option>{a}</option>)}</select><div class="err">Bitte wählen Sie einen Anlass.</div></div>
+        <div class="fld"><label for="g-pers">Personenzahl</label><input id="g-pers" name="Personenzahl" type="number" min="1" inputmode="numeric" required><div class="err">Bitte geben Sie die Personenzahl an.</div></div>
+        <div class="fld"><label for="g-termin">Wunschtermin</label><input id="g-termin" name="Wunschtermin" type="date" required><div class="err">Bitte wählen Sie ein Datum.</div></div>
+        <div class="fld full"><label for="g-msg">Nachricht (optional)</label><textarea id="g-msg" name="Nachricht" placeholder="z. B. gewünschtes Leihinventar, Ort des Festes"></textarea></div>
+      </FormBase>
+    </div>
+  </section>
+</Layout>

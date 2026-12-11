@@ -1,0 +1,18 @@
+{
+  "name": "Kombihammer TE70 230 V",
+  "kategorie": "zubehoer",
+  "einsatz": "Bohren und Stemmen in Beton und Mauerwerk",
+  "status": "anfrage",
+  "preis_tag": 33,
+  "preis_woche": 135,
+  "preis_monat": 320,
+  "technische_daten": [
+    {
+      "bezeichnung": "Eigengewicht",
+      "wert": "7,7 kg"
+    }
+  ],
+  "bild": "../../assets/maschinen/m-te70.jpg",
+  "beliebt": false,
+  "reihenfolge": 750
+}

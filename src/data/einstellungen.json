@@ -1,0 +1,28 @@
+{
+  "whatsapp": "[WHATSAPP-NUMMER]",
+  "referenzliste": [
+    "Speicherteich Aineck",
+    "Speicherteich Fanningberg",
+    "Pistenbau Aineck",
+    "Pistenbau BBL",
+    "Pistenbau Katschberg „Diretissima“",
+    "Erdarbeiten Kläranlage Tamsweg",
+    "Felsaushub und Aufbereitung Heizwerk Obertauern",
+    "Hinterlahnweg – Weißpriach",
+    "Lindl-Bacheralmweg – Lessach",
+    "Hinteralmweg – Lessach",
+    "Sattelalmweg – Seetal",
+    "Almweg Bogensperger – Maltatal (Kärnten)",
+    "Wallnerthörlweg – Paal (Steiermark)"
+  ],
+  "stellenangebote": [
+    {
+      "titel": "[STELLENBEZEICHNUNG]",
+      "details": "[ARBEITSZEIT] · [ANFORDERUNGEN] · [GEHALT]"
+    },
+    {
+      "titel": "[STELLENBEZEICHNUNG]",
+      "details": "[ARBEITSZEIT] · [ANFORDERUNGEN] · [GEHALT]"
+    }
+  ]
+}

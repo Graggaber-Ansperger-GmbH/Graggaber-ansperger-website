@@ -1,0 +1,21 @@
+{
+  "name": "Schneepflug",
+  "kategorie": "radlader",
+  "einsatz": "Schneepflug für Radlader WA70 und WA80",
+  "status": "anfrage",
+  "preis_tag": 80,
+  "preis_woche": 200,
+  "preis_monat": 500,
+  "technische_daten": [
+    {
+      "bezeichnung": "Arbeitsbreite",
+      "wert": "2.500 mm"
+    },
+    {
+      "bezeichnung": "Passend für",
+      "wert": "WA70M / WA80M"
+    }
+  ],
+  "beliebt": false,
+  "reihenfolge": 190
+}

@@ -1,0 +1,53 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Img from "../components/Img.astro";
+import FormBase from "../components/FormBase.astro";
+---
+<Layout
+  title="Kontakt | Erdbau, Baumaschinen & Getränke in Unternberg"
+  description="Kontakt, Öffnungszeiten und Anfahrt: Graggaber & Ansperger, Lungauer Baumaschinenverleih und Lungauer Getränkeservice im Gewerbegebiet Unternberg."
+  world="ga" top="kontakt" crumbs={[["Kontakt", "/kontakt/"]]}
+>
+  <section class="sec">
+    <div class="wrap">
+      <h1 class="d1" style="margin-bottom:20px">Kontakt.</h1>
+      <p class="lede" style="margin-bottom:56px">Wählen Sie den passenden Betrieb – Sie landen direkt beim richtigen Ansprechpartner.</p>
+      <div class="locs">
+        <div class="loc" style="--c:var(--blue)"><Img k="logo-ga" size="logo" /><h3>Graggaber &amp; Ansperger GmbH</h3>
+          <dl><dt>Adresse</dt><dd>Gewerbegebiet 46, 5585 Unternberg</dd><dt>Telefon</dt><dd><a href="tel:+4364742421">+43 6474 2421</a></dd><dt>E-Mail</dt><dd>office@graggaber-ansperger.at</dd><dt>Büro</dt><dd>Mo–Do 7–12 und 12:30–16 Uhr, Fr 7–12 Uhr</dd><dt>Werkstatt &amp; Fuhrpark</dt><dd>Mo–Fr 7–12 und 13–17 Uhr</dd></dl></div>
+        <div class="loc" style="--c:var(--orange)"><Img k="logo-lbv" size="logo" /><h3>Lungauer Baumaschinenverleih</h3>
+          <dl><dt>Adresse</dt><dd>Gewerbegebiet 97, 5585 Unternberg</dd><dt>Telefon</dt><dd><a href="tel:+4367683977100">+43 676 83 977 100</a></dd><dt>E-Mail</dt><dd>info@lungauer-baumaschinenverleih.at</dd><dt>Öffnungszeiten</dt><dd>Mo–Fr 7–12 und 13–17 Uhr</dd></dl></div>
+        <div class="loc" style="--c:var(--yellow)"><Img k="logo-luges" size="logo" style="border-radius:4px" /><h3>Lungauer Getränkeservice</h3>
+          <dl><dt>Adresse</dt><dd>Gewerbegebiet 97, 5585 Unternberg</dd><dt>Telefon</dt><dd><a href="tel:+436474242116">+43 6474 2421-16</a></dd><dt>Notfall</dt><dd><a href="tel:+4367683977727">+43 676 83 977 727</a></dd><dt>E-Mail</dt><dd>office@luges.at</dd><dt>Öffnungszeiten</dt><dd>Mo–Fr 7–16 Uhr</dd></dl></div>
+      </div>
+      <div class="mapbox" id="map">
+        <div class="map-fallback">
+          <div><h3 class="d3">Gewerbegebiet Unternberg</h3><p class="muted">Gewerbegebiet 46 (Erdbau) und 97 (Baumaschinen &amp; Getränke), 5585 Unternberg</p></div>
+          <div class="btns center">
+            <a class="btn" style="background:var(--ink);color:#fff" href="https://www.google.com/maps/dir/?api=1&amp;destination=Gewerbegebiet+46,+5585+Unternberg" target="_blank" rel="noopener">Route mit Google Maps</a>
+            <a class="btn btn-line" href="https://maps.apple.com/?daddr=Gewerbegebiet+46,+5585+Unternberg" target="_blank" rel="noopener">Route mit Apple Karten</a>
+            <button class="btn btn-line" type="button" id="map-load">Karte anzeigen</button>
+          </div>
+          <p class="small" id="map-note">Beim Anzeigen der Karte werden Daten an Google übertragen.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec bg-stone" id="nachricht">
+    <div class="wrap formwrap">
+      <div>
+        <h2 class="d2" style="margin-bottom:20px">Schreiben Sie uns.</h2>
+        <p class="lede">Allgemeine Fragen, Lob oder Kritik – wir leiten Ihre Nachricht an den richtigen Betrieb weiter.</p>
+        <div class="contactcard"><p><b>Graggaber &amp; Ansperger GmbH</b></p><p>Gewerbegebiet 46, 5585 Unternberg</p><p><a href="tel:+4364742421">+43 6474 2421</a></p><p>office@graggaber-ansperger.at</p></div>
+      </div>
+      <FormBase name="kontakt" subject="Kontaktanfrage Website" tel="+4364742421" telLabel="+43 6474 2421">
+        <div class="fld"><label for="k-name">Name</label><input id="k-name" name="Name" autocomplete="name" required><div class="err">Bitte geben Sie Ihren Namen an.</div></div>
+        <div class="fld"><label for="k-tel">Telefon (optional)</label><input id="k-tel" name="Telefon" type="tel" autocomplete="tel"></div>
+        <div class="fld full"><label for="k-mail">E-Mail</label><input id="k-mail" name="E-Mail" type="email" autocomplete="email" required><div class="err">Bitte geben Sie eine gültige E-Mail-Adresse an.</div></div>
+        <div class="fld full"><label for="k-betrieb">Betrieb</label><select id="k-betrieb" name="Betrieb"><option>Allgemein</option><option>Erdbau – Graggaber &amp; Ansperger</option><option>Lungauer Baumaschinenverleih</option><option>Lungauer Getränkeservice</option></select></div>
+        <div class="fld full"><label for="k-msg">Nachricht</label><textarea id="k-msg" name="Nachricht" required></textarea><div class="err">Bitte schreiben Sie uns eine Nachricht.</div></div>
+      </FormBase>
+    </div>
+  </section>
+</Layout>

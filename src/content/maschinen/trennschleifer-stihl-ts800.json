@@ -1,0 +1,30 @@
+{
+  "name": "Trennschleifer Stihl TS800",
+  "kategorie": "zubehoer",
+  "einsatz": "Schneiden von Beton, Stein und Asphalt",
+  "status": "anfrage",
+  "preis_tag": 57,
+  "preis_woche": 210,
+  "preis_monat": 550,
+  "technische_daten": [
+    {
+      "bezeichnung": "Schnitttiefe",
+      "wert": "145 mm"
+    },
+    {
+      "bezeichnung": "Gewicht",
+      "wert": "12,7 kg"
+    },
+    {
+      "bezeichnung": "Leistung",
+      "wert": "6,8 PS"
+    },
+    {
+      "bezeichnung": "Verschleißpauschale",
+      "wert": "€ 3,00 pro Tag"
+    }
+  ],
+  "bild": "../../assets/maschinen/m-ts800.jpg",
+  "beliebt": false,
+  "reihenfolge": 770
+}

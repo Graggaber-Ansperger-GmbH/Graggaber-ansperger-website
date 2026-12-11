@@ -1,0 +1,95 @@
+---
+import { getImage } from "astro:assets";
+import Layout from "../../layouts/Layout.astro";
+import Img from "../../components/Img.astro";
+import MachineCard from "../../components/MachineCard.astro";
+import Status from "../../components/Status.astro";
+import { KATEGORIEN, SITE_URL, machineUrl, preise, type Maschine } from "../../lib/site";
+import { allMachines } from "../../lib/counts";
+
+export async function getStaticPaths() {
+  const machines = await allMachines();
+  return machines.map((m) => ({ params: { slug: m.id }, props: { m, machines } }));
+}
+interface Props { m: Maschine; machines: Maschine[] }
+const { m, machines } = Astro.props;
+const d = m.data;
+const kat = KATEGORIEN.find((k) => k.id === d.kategorie)!;
+const p = preise(m);
+const three = p.length === 3;
+const similar = machines.filter((x) => x.data.kategorie === d.kategorie && x.id !== m.id).slice(0, 4);
+const askHref = `/baumaschinen-mieten/?maschine=${encodeURIComponent(d.name)}#miet-anfrage`;
+const url = SITE_URL + machineUrl(m);
+const ogImg = d.bild ? (await getImage({ src: d.bild, width: 1200, format: "jpg" })).src : undefined;
+
+const unit = (code: string, price: number) => ({
+  "@type": "UnitPriceSpecification", price, priceCurrency: "EUR", valueAddedTaxIncluded: false,
+  unitCode: code, referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: code },
+});
+const priceSpecs = [
+  unit("DAY", d.preis_tag),
+  ...(d.preis_woche ? [unit("WEE", d.preis_woche)] : []),
+  ...(d.preis_monat ? [unit("MON", d.preis_monat)] : []),
+];
+const availability = { verfuegbar: "https://schema.org/InStock", vermietet: "https://schema.org/OutOfStock", anfrage: undefined }[d.status];
+const product = {
+  "@type": "Product",
+  "@id": `${url}#maschine`,
+  name: d.name,
+  description: `${d.einsatz}. Mietpreise zzgl. MwSt.`,
+  category: kat.label,
+  url,
+  ...(ogImg ? { image: new URL(ogImg, SITE_URL).href } : {}),
+  additionalProperty: d.technische_daten.map((t) => ({ "@type": "PropertyValue", name: t.bezeichnung, value: t.wert })),
+  offers: {
+    "@type": "Offer",
+    url,
+    price: d.preis_tag,
+    priceCurrency: "EUR",
+    businessFunction: "http://purl.org/goodrelations/v1#LeaseOut",
+    priceSpecification: priceSpecs,
+    ...(availability ? { availability } : {}),
+    seller: { "@id": `${SITE_URL}/#baumaschinenverleih` },
+    areaServed: "Lungau",
+  },
+};
+---
+<Layout
+  title={`${d.name} mieten Lungau | Lungauer Baumaschinenverleih`}
+  description={`${d.einsatz}: ${d.name} mieten im Lungau beim Lungauer Baumaschinenverleih in Unternberg – Preise pro Tag, Woche und Monat.`}
+  world="bv" sub="bv" top="mieten"
+  crumbs={[["Baumaschinen mieten", "/baumaschinen-mieten/"], [d.name, machineUrl(m)]]}
+  schema={[product]}
+  ogImage={ogImg}
+>
+  <div class="wrap" id="machine-detail">
+    <div class="pd">
+      <div class="stage" data-stage><span class="disc"></span><div class="obj">{d.bild ? <Img k={d.bild} alt={d.name} size="half" eager /> : <div class="noimg" style="margin:auto">[FOTO]</div>}</div></div>
+      <div>
+        <p class="crumbs"><a href="/baumaschinen-mieten/#katalog">Mietkatalog</a> › {kat.label}</p>
+        <Status m={m} />
+        <h1>{d.name}</h1>
+        <p class="lede">{d.einsatz}</p>
+        {three ? (
+          <>
+            <div class="seg" role="group" aria-label="Mietdauer" data-prices={JSON.stringify(p)}><span class="thumb"></span><button type="button" aria-pressed="true" data-i="0">Tag</button><button type="button" aria-pressed="false" data-i="1">Woche</button><button type="button" aria-pressed="false" data-i="2">Monat</button></div>
+            <div class="bigprice" aria-live="polite"><span id="pd-price">{p[0]}</span><small id="pd-unit">pro Tag</small></div>
+          </>
+        ) : (
+          <div class="bigprice" style="margin-top:26px">{p[0]}<small><span class="ph">[Mietdauer prüfen]</span></small></div>
+        )}
+        <p class="small" style="margin:14px 0 28px">zzgl. MwSt. · max. 8 Betriebsstunden pro Tag · Transport nach <a href="/baumaschinen-mieten/#transport">Pauschale</a></p>
+        <div class="btns"><a class="btn btn-a" href={askHref} id="ask-machine">Diese Maschine anfragen</a><a class="btn btn-line" href="tel:+4367683977100">+43 676 83 977 100</a></div>
+      </div>
+    </div>
+    <section class="sec tight" style="padding-top:0">
+      <h2 class="d3" style="margin-bottom:24px">Technische Daten</h2>
+      <dl class="specs">{d.technische_daten.map((t) => <div><dt>{t.bezeichnung}</dt><dd>{t.wert}</dd></div>)}</dl>
+    </section>
+    {similar.length > 0 && (
+      <section class="sec tight" style="padding-top:0"><h2 class="d3" style="margin-bottom:24px">Ähnliche Geräte</h2><div class="pgrid">{similar.map((s) => <MachineCard m={s} />)}</div></section>
+    )}
+  </div>
+
+  <div slot="after-main" class="buybar" id="buybar" aria-hidden="true"><div class="wrap"><div class="bb-name"><b id="bb-name">{d.name}</b><div class="small" id="bb-price">{three ? `${p[0]} pro Tag zzgl. MwSt.` : `${p[0]} zzgl. MwSt.`}</div></div><div class="btns"><a class="btn btn-line btn-sm" href="tel:+4367683977100">Anrufen</a><a class="btn btn-a btn-sm" href={askHref} id="bb-ask">Diese Maschine anfragen</a></div></div></div>
+</Layout>

@@ -1,0 +1,26 @@
+{
+  "name": "Bagger TB 290",
+  "kategorie": "bagger",
+  "einsatz": "Allrounder für größere Erdarbeiten",
+  "status": "anfrage",
+  "preis_tag": 241,
+  "preis_woche": 845,
+  "preis_monat": 2460,
+  "technische_daten": [
+    {
+      "bezeichnung": "Eigengewicht",
+      "wert": "8.820 kg"
+    },
+    {
+      "bezeichnung": "Breite",
+      "wert": "2.200 mm"
+    },
+    {
+      "bezeichnung": "Grabtiefe",
+      "wert": "4.420 mm"
+    }
+  ],
+  "bild": "../../assets/maschinen/m-tb290.jpg",
+  "beliebt": false,
+  "reihenfolge": 100
+}

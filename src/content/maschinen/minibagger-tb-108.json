@@ -1,0 +1,26 @@
+{
+  "name": "Minibagger TB 108",
+  "kategorie": "bagger",
+  "einsatz": "Minibagger für Garten und Einfahrt",
+  "status": "anfrage",
+  "preis_tag": 102,
+  "preis_woche": 330,
+  "preis_monat": 910,
+  "technische_daten": [
+    {
+      "bezeichnung": "Eigengewicht",
+      "wert": "855 kg"
+    },
+    {
+      "bezeichnung": "Breite",
+      "wert": "680 (900*) mm"
+    },
+    {
+      "bezeichnung": "Grabtiefe",
+      "wert": "1.680 mm"
+    }
+  ],
+  "bild": "../../assets/maschinen/m-tb108.jpg",
+  "beliebt": false,
+  "reihenfolge": 10
+}

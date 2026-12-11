@@ -1,0 +1,18 @@
+{
+  "name": "Kabelsuchgerät CAT 4+",
+  "kategorie": "zubehoer",
+  "einsatz": "Leitungen finden, bevor Sie graben",
+  "status": "anfrage",
+  "preis_tag": 39,
+  "preis_woche": 130,
+  "preis_monat": 420,
+  "technische_daten": [
+    {
+      "bezeichnung": "Ortungsgenauigkeit",
+      "wert": "± 10 % der Tiefe"
+    }
+  ],
+  "bild": "../../assets/maschinen/m-cat4.jpg",
+  "beliebt": false,
+  "reihenfolge": 710
+}

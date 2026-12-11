@@ -1,0 +1,22 @@
+{
+  "name": "Stromaggregat Pramac S8000",
+  "kategorie": "strom",
+  "einsatz": "Strom für Baustelle, Hütte oder Fest",
+  "status": "anfrage",
+  "preis_tag": 50,
+  "preis_woche": 185,
+  "preis_monat": 570,
+  "technische_daten": [
+    {
+      "bezeichnung": "Gewicht",
+      "wert": "112 kg"
+    },
+    {
+      "bezeichnung": "Leistung",
+      "wert": "8,3 kVA"
+    }
+  ],
+  "bild": "../../assets/maschinen/m-pramac.jpg",
+  "beliebt": false,
+  "reihenfolge": 470
+}

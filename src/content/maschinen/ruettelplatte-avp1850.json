@@ -1,0 +1,26 @@
+{
+  "name": "Rüttelplatte AVP1850",
+  "kategorie": "verdichten",
+  "einsatz": "Leichte Rüttelplatte für Pflaster, Wege und Terrassen",
+  "status": "anfrage",
+  "preis_tag": 41,
+  "preis_woche": 110,
+  "preis_monat": 240,
+  "technische_daten": [
+    {
+      "bezeichnung": "Motor",
+      "wert": "Benzin"
+    },
+    {
+      "bezeichnung": "Arbeitsbreite",
+      "wert": "500 mm"
+    },
+    {
+      "bezeichnung": "Einsatzgewicht",
+      "wert": "95 kg"
+    }
+  ],
+  "bild": "../../assets/maschinen/m-avp1850.jpg",
+  "beliebt": false,
+  "reihenfolge": 200
+}

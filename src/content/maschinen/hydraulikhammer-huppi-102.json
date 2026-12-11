@@ -1,0 +1,30 @@
+{
+  "name": "Hydraulikhammer Huppi 102",
+  "kategorie": "zubehoer",
+  "einsatz": "Hammer für Beton und Fels am Bagger",
+  "status": "anfrage",
+  "preis_tag": 150,
+  "preis_woche": 405,
+  "preis_monat": 1160,
+  "technische_daten": [
+    {
+      "bezeichnung": "Eigengewicht",
+      "wert": "192 kg"
+    },
+    {
+      "bezeichnung": "Meißel",
+      "wert": "58 mm"
+    },
+    {
+      "bezeichnung": "Passend für",
+      "wert": "TB 235 / 138FR"
+    },
+    {
+      "bezeichnung": "Mit Bagger gemietet",
+      "wert": "€ 100 / € 270 / € 775"
+    }
+  ],
+  "bild": "../../assets/maschinen/m-huppi102.jpg",
+  "beliebt": false,
+  "reihenfolge": 650
+}

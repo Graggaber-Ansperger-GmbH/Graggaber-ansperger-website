@@ -1,0 +1,36 @@
+{
+  "name": "PKW-Anhänger Autotransport/Universal",
+  "kategorie": "transport",
+  "einsatz": "Anhänger für Autos und sperrige Ladung",
+  "status": "anfrage",
+  "preis_tag": 85,
+  "technische_daten": [
+    {
+      "bezeichnung": "Innenlänge",
+      "wert": "4,05 m"
+    },
+    {
+      "bezeichnung": "Innenbreite",
+      "wert": "2,0 m"
+    },
+    {
+      "bezeichnung": "Eigengewicht",
+      "wert": "0,54 t"
+    },
+    {
+      "bezeichnung": "Nutzlast",
+      "wert": "2,46 t"
+    },
+    {
+      "bezeichnung": "Höchstzul. Gesamtgewicht",
+      "wert": "3 t"
+    },
+    {
+      "bezeichnung": "Führerschein",
+      "wert": "E zu B oder CE"
+    }
+  ],
+  "bild": "../../assets/maschinen/m-anh405.jpg",
+  "beliebt": false,
+  "reihenfolge": 360
+}

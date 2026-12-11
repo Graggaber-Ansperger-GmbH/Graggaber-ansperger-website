@@ -1,0 +1,18 @@
+/* Ergänzungen zum Entwurfs-CSS (site.css bleibt unverändert) */
+
+/* Bilder haben jetzt width/height-Attribute (gegen Layout-Sprünge) – Seitenverhältnis wie bisher beibehalten */
+img{height:auto}
+
+/* Sprungziele nicht unter dem fixierten Kopf + Bereichsnavigation verstecken (wie bisher 127 px) */
+[id]{scroll-margin-top:127px}
+
+/* Ausgeblendete Elemente (Katalogfilter, Marken-Tabs) – gegen display:grid/flex im Entwurfs-CSS */
+[hidden]{display:none!important}
+
+
+/* Spam-Schutz-Feld der Formulare */
+.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+
+/* Formular wird gesendet / Fehler */
+form.inq.sending button[type=submit]{opacity:.6;pointer-events:none}
+.form-ok.err-box{background:#FBE7E7;color:#6B1518}

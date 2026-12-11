@@ -1,0 +1,26 @@
+{
+  "name": "Grabenwalze BMP 8500",
+  "kategorie": "verdichten",
+  "einsatz": "Grabenwalze für Kanal- und Leitungsgräben",
+  "status": "anfrage",
+  "preis_tag": 144,
+  "preis_woche": 440,
+  "preis_monat": 1285,
+  "technische_daten": [
+    {
+      "bezeichnung": "Einsatzgewicht",
+      "wert": "1.595 kg"
+    },
+    {
+      "bezeichnung": "Arbeitsbreite",
+      "wert": "610/850 mm"
+    },
+    {
+      "bezeichnung": "Verdichtungskraft",
+      "wert": "72/36 kN"
+    }
+  ],
+  "bild": "../../assets/maschinen/m-bmp8500.jpg",
+  "beliebt": false,
+  "reihenfolge": 290
+}

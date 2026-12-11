@@ -1,0 +1,18 @@
+{
+  "name": "Universalgreifer UG05",
+  "kategorie": "zubehoer",
+  "einsatz": "Greifer für Steine, Holz und Abbruch",
+  "status": "anfrage",
+  "preis_tag": 95,
+  "preis_woche": 265,
+  "preis_monat": 745,
+  "technische_daten": [
+    {
+      "bezeichnung": "Passend für",
+      "wert": "TB250"
+    }
+  ],
+  "bild": "../../assets/maschinen/m-ug05.jpg",
+  "beliebt": false,
+  "reihenfolge": 560
+}

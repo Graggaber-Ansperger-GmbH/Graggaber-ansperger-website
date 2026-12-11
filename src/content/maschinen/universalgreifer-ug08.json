@@ -1,0 +1,18 @@
+{
+  "name": "Universalgreifer UG08",
+  "kategorie": "zubehoer",
+  "einsatz": "Greifer für Steine, Holz und Abbruch",
+  "status": "anfrage",
+  "preis_tag": 130,
+  "preis_woche": 380,
+  "preis_monat": 1070,
+  "technische_daten": [
+    {
+      "bezeichnung": "Passend für",
+      "wert": "TB290"
+    }
+  ],
+  "bild": "../../assets/maschinen/m-ug08.jpg",
+  "beliebt": false,
+  "reihenfolge": 570
+}

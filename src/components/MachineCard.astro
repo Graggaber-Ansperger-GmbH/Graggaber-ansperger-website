@@ -1,0 +1,14 @@
+---
+import Img from "./Img.astro";
+import Status from "./Status.astro";
+import { machineUrl, preise, type Maschine } from "../lib/site";
+interface Props { m: Maschine }
+const { m } = Astro.props;
+const p = preise(m);
+---
+<a class="pcard" href={machineUrl(m)} data-kat={m.data.kategorie}>
+  <div class="pi">{m.data.bild ? <Img k={m.data.bild} alt={m.data.name} /> : <div class="noimg">[FOTO]</div>}</div>
+  <div class="pb"><Status m={m} /><h3>{m.data.name}</h3><p class="use">{m.data.einsatz}</p>
+    <p class="pr">{p.length === 1 ? <>{p[0]} <small><span class="ph">[Mietdauer prüfen]</span></small></> : <>ab {p[0]} <small>pro Tag</small></>}</p>
+  </div>
+</a>

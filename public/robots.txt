@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /danke/
+
+Sitemap: https://www.graggaber-ansperger.at/sitemap-index.xml

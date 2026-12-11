@@ -1,0 +1,22 @@
+{
+  "name": "Wasserpumpe 230 V",
+  "kategorie": "strom",
+  "einsatz": "Pumpe für Baugruben und überflutete Keller",
+  "status": "anfrage",
+  "preis_tag": 25,
+  "preis_woche": 100,
+  "preis_monat": 300,
+  "technische_daten": [
+    {
+      "bezeichnung": "Leistung",
+      "wert": "540 l/min"
+    },
+    {
+      "bezeichnung": "Anschluss",
+      "wert": "2\" Kupplung C"
+    }
+  ],
+  "bild": "../../assets/maschinen/m-pumpe230.jpg",
+  "beliebt": false,
+  "reihenfolge": 510
+}

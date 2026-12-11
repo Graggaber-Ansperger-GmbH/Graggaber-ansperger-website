@@ -1,0 +1,163 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Img from "../components/Img.astro";
+import FormBase from "../components/FormBase.astro";
+import { ph } from "../lib/site";
+import leistungen from "../data/leistungen.json";
+import referenzen from "../data/referenzen.json";
+import einstellungen from "../data/einstellungen.json";
+
+const refCards = [{ bild: "drohne", titel: "Speicherteich & Pistenbau", text: "Aineck, Fanningberg, Katschberg" }, ...referenzen];
+const LEISTUNG_OPTS = ["Erdbau / Aushub", "Forstwegebau", "Straßenunterbau", "Dammschüttung", "Transporte", "Kranarbeiten", "Sprengarbeiten", "Steinmauern", "Containerverleih", "Schottermaterial", "Sonstiges"];
+---
+<Layout
+  title="Erdbau Unternberg & Lungau | Graggaber & Ansperger GmbH"
+  description="Erdbau im Lungau: Forstwegebau, Straßenunterbau, Dammschüttungen, Transporte, Kranarbeiten, Sprengarbeiten, Steinmauern und Containerverleih aus Unternberg."
+  world="ga" sub="ga" top="erdbau"
+  crumbs={[["Erdbau", "/erdbau/"]]}
+  ogImage={undefined}
+  schema={[{
+    "@type": "Service",
+    name: "Erdbau im Lungau",
+    serviceType: leistungen.map((l) => l.titel),
+    provider: { "@id": "https://www.graggaber-ansperger.at/#graggaber-ansperger" },
+    areaServed: "Lungau",
+  }]}
+>
+  <div class="fhero">
+    <Img k="hero-erdbau" size="full" eager data-parallax />
+    <div class="tc">
+      <h1 class="d1">Erdbau im Lungau.</h1>
+      <p class="sub">Vom Aushub bis zur Steinmauer – für Bauherren, Baufirmen, Gemeinden und Landwirte.</p>
+      <div class="btns center"><a class="btn" style="background:var(--blue);color:#fff" href="#erdbau-anfrage">Projekt anfragen</a><a class="btn btn-line" href="tel:+4364742421">+43 6474 2421</a></div>
+    </div>
+  </div>
+
+  <section class="sec">
+    <div class="wrap">
+      <p class="statement">Forstwege, Speicherteiche, Pisten und Hangsicherungen. <span>Gebaut mit eigenem Fuhrpark, eigenen Maschinen und Material aus dem eigenen Schotterwerk.</span></p>
+      <div class="kpis">
+        <div><b>7–31 m³</b><span>Container mit eigenen Hakengeräten</span></div>
+        <div><b>Lintsching</b><span>Eigenes Schotterwerk mit CE-zertifizierten Produkten</span></div>
+        <div><b>Eigener Fuhrpark</b><span>Kipper, Tieflader, Ladekräne, Bagger, Walzen</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec bg-stone" id="leistungen" style="padding-bottom:0">
+    <div class="wrap">
+      <h2 class="d2 center" style="margin-bottom:12px">Was wir bauen.</h2>
+      <p class="lede center" style="margin:0 auto 64px">Neun Leistungen, ein Ansprechpartner.</p>
+      <div class="story">
+        <div class="story-media" aria-hidden="true" id="story-media">
+          {leistungen.map((l, i) => <Img k={l.bild} size="half" eager={i === 0} class={i ? "" : "on"} />)}
+          <span class="cnt" id="story-cnt">1 / {leistungen.length}</span>
+        </div>
+        <div class="story-list" id="services">
+          {leistungen.map((l, i) => (
+            <article class="story-item" data-i={i}><div class="mimg"><Img k={l.bild} /></div><h3>{l.titel}</h3><p>{l.text}</p></article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="erdbau-referenzen">
+    <div class="wrap">
+      <div class="rail-head">
+        <div><h2 class="d2">Unsere Arbeit.</h2><p class="lede" style="margin-top:14px">Echte Projekte unseres Teams.</p></div>
+        <div class="rail-ctrl"><button type="button" data-rail="prev" aria-label="Zurück"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" data-rail="next" aria-label="Weiter"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 6l6 6-6 6"/></svg></button></div>
+      </div>
+      <div class="rail wide" id="refs" tabindex="0" aria-label="Projektbilder">
+        {refCards.map((r) => (
+          <figure class="rcard"><div class="ri"><Img k={r.bild} alt={r.titel} size="half" /></div><figcaption><b set:html={ph(r.titel)} /><span set:html={ph(r.text)} /></figcaption></figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec bg-night">
+    <div class="wrap two">
+      <div>
+        <h2 class="d2" style="margin-bottom:20px">Referenzen.</h2>
+        <p class="lede">Speicherteiche, Pisten, Almwege und Infrastruktur im Lungau, in Kärnten und der Steiermark.</p>
+        <h3 class="h4" style="margin:44px 0 16px">Auftraggeber (Auszug)</h3>
+        <ul class="chips"><li>Alpenmilch Salzburg</li><li>Brau Union</li><li>Lagermax</li><li>Wildenhofer</li></ul>
+      </div>
+      <ul class="reflist" id="reflist">{einstellungen.referenzliste.map((r) => <li>{r}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="sec" id="geraetepark">
+    <div class="wrap">
+      <h2 class="d2 center" style="margin-bottom:12px">Eigene Fahrzeuge. Eigene Maschinen.</h2>
+      <p class="lede center" style="margin:0 auto 56px">Alles aus einer Hand – ohne lange Subunternehmer-Ketten.</p>
+      <div class="mosaic">
+        <figure class="m1"><Img k="transport-3" alt="LKW beim Verladen einer Walze" size="half" /><figcaption>Transporte</figcaption></figure>
+        <figure class="m2"><Img k="transport-2" alt="Tieflader mit Kettenbagger" /><figcaption>Tieflader</figcaption></figure>
+        <figure class="m3"><Img k="kran-1" alt="LKW mit Ladekran" /><figcaption>Ladekran</figcaption></figure>
+        <figure class="m4"><Img k="transport-4" alt="LKW mit Kran im Gebirge" size="half" /><figcaption>Kranarbeiten im Gebirge</figcaption></figure>
+        <figure class="m5"><Img k="gp-haken" alt="LKW mit Hakenaufbau" /><figcaption>Hakengerät</figcaption></figure>
+        <figure class="m6"><Img k="gp-takeuchi" alt="Takeuchi-Bagger" /><figcaption>Bagger</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="fband">
+    <Img k="s-schotter" size="full" data-zoom-img />
+    <div class="wrap fb-inner">
+      <h2 class="d2">Material aus dem eigenen Schotterwerk.</h2>
+      <p class="sub">In Lintsching produzieren wir Material für Hoch- und Tiefbau.</p>
+    </div>
+    <span class="symb">Symbolfoto</span>
+  </section>
+  <section class="sec tight">
+    <div class="wrap">
+      <div class="prodlist">
+        <div><h3 class="h4">Kies gewaschen</h3><p>Sand Rundkorn 0/4 · Kies Rundkorn 4/8, 8/16, 16/32 · Rollschotter 32/60</p></div>
+        <div><h3 class="h4">Betonschotter gewaschen</h3><p>Kantkorn 0/16 · Kantkorn 0/32</p></div>
+        <div><h3 class="h4">Schotter ungewaschen</h3><p>Überlauf Rundkorn 100/200 · Wandschotter · Schüttmaterial</p></div>
+        <div><h3 class="h4">Bruchschotter &amp; Diverses</h3><p>Planieschotter 0/16, 0/32 · Frostkoffer 0/80 · Kabelsand · Humus</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="fband" id="jobs">
+    <Img k="s-team" size="full" />
+    <div class="wrap fb-inner">
+      <h2 class="d2">Wir suchen Verstärkung.</h2>
+      <p class="sub">Arbeiten im Lungau, bei einem Familienbetrieb.</p>
+    </div>
+    <span class="symb">Symbolfoto</span>
+  </section>
+  <section class="sec tight bg-night">
+    <div class="wrap">
+      <div class="jobs">
+        {einstellungen.stellenangebote.map((j) => (
+          <div><h3 class="h4">{j.titel}</h3><p class="muted" style="margin:10px 0 22px">{j.details}</p><a class="btn btn-white btn-sm" href={`mailto:office@graggaber-ansperger.at?subject=${encodeURIComponent("Bewerbung")}`}>Jetzt bewerben</a></div>
+        ))}
+      </div>
+      <p class="muted" style="margin-top:22px">Bewerbungen an office@graggaber-ansperger.at · <span class="ph">[Teamfoto ergänzen]</span></p>
+    </div>
+  </section>
+
+  <section class="sec bg-stone" id="erdbau-anfrage">
+    <div class="wrap formwrap">
+      <div>
+        <h2 class="d2" style="margin-bottom:20px">Erzählen Sie uns von Ihrem Projekt.</h2>
+        <p class="lede">Wir melden uns mit einer Einschätzung und einem Termin zur Besichtigung.</p>
+        <div class="contactcard"><p><b>Graggaber &amp; Ansperger GmbH</b></p><p>Gewerbegebiet 46, 5585 Unternberg</p><p><a href="tel:+4364742421">+43 6474 2421</a></p><p>office@graggaber-ansperger.at</p></div>
+      </div>
+      <FormBase name="erdbau-anfrage" subject="Projektanfrage Erdbau" tel="+4364742421" telLabel="+43 6474 2421">
+        <div class="fld"><label for="e-name">Name</label><input id="e-name" name="Name" autocomplete="name" required><div class="err">Bitte geben Sie Ihren Namen an.</div></div>
+        <div class="fld"><label for="e-tel">Telefon</label><input id="e-tel" name="Telefon" type="tel" autocomplete="tel" required><div class="err">Bitte geben Sie eine Telefonnummer an.</div></div>
+        <div class="fld"><label for="e-mail">E-Mail (optional)</label><input id="e-mail" name="E-Mail" type="email" autocomplete="email"><div class="err">Bitte prüfen Sie die E-Mail-Adresse.</div></div>
+        <div class="fld"><label for="e-ort">Ort des Projekts</label><input id="e-ort" name="Ort" required><div class="err">Bitte geben Sie den Ort an.</div></div>
+        <div class="fld full"><label for="e-art">Art der Arbeiten</label>
+          <select id="e-art" name="Leistung" required><option value="">Bitte wählen</option>{LEISTUNG_OPTS.map((o) => <option>{o}</option>)}</select><div class="err">Bitte wählen Sie eine Leistung.</div></div>
+        <div class="fld full"><label for="e-zeit">Gewünschter Zeitraum (optional)</label><input id="e-zeit" name="Zeitraum" placeholder="z. B. Frühjahr 2027"></div>
+        <div class="fld full"><label for="e-msg">Beschreibung</label><textarea id="e-msg" name="Nachricht" required></textarea><div class="err">Bitte beschreiben Sie kurz Ihr Projekt.</div></div>
+      </FormBase>
+    </div>
+  </section>
+</Layout>

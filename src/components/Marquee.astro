@@ -1,0 +1,15 @@
+---
+import Img from "./Img.astro";
+import marken from "../data/marken.json";
+interface Props { row: 0 | 1; class?: string; style?: string }
+const { row, class: cls, style } = Astro.props;
+const list = row === 0
+  ? marken.slice(0, 2).flatMap((k) => k.marken)
+  : marken.slice(2).flatMap((k) => k.marken).filter((_, i) => i % 2 === 0);
+---
+<div class:list={["marquee", cls]} style={style}>
+  <div class="track">
+    {list.map((m) => <span class="lg"><Img k={`b/${m.logo}`} alt={m.name} size="logo" /></span>)}
+    {list.map((m) => <span class="lg" aria-hidden="true"><Img k={`b/${m.logo}`} alt="" size="logo" /></span>)}
+  </div>
+</div>

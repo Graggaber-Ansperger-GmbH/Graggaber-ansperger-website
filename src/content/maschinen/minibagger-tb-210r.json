@@ -1,0 +1,26 @@
+{
+  "name": "Minibagger TB 210R",
+  "kategorie": "bagger",
+  "einsatz": "Minibagger für Garten, Einfahrt und enge Zufahrten",
+  "status": "anfrage",
+  "preis_tag": 102,
+  "preis_woche": 330,
+  "preis_monat": 910,
+  "technische_daten": [
+    {
+      "bezeichnung": "Eigengewicht",
+      "wert": "1.201 kg"
+    },
+    {
+      "bezeichnung": "Breite",
+      "wert": "750 (1.020*) mm"
+    },
+    {
+      "bezeichnung": "Grabtiefe",
+      "wert": "1.755 mm"
+    }
+  ],
+  "bild": "../../assets/maschinen/m-tb210r.jpg",
+  "beliebt": true,
+  "reihenfolge": 20
+}

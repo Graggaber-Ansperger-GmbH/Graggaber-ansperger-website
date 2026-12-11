@@ -1,0 +1,30 @@
+{
+  "name": "Erdbohrer G 400",
+  "kategorie": "zubehoer",
+  "einsatz": "Löcher für Zaunpfosten und Fundamente",
+  "status": "anfrage",
+  "preis_tag": 62,
+  "preis_woche": 195,
+  "preis_monat": 620,
+  "technische_daten": [
+    {
+      "bezeichnung": "Bohrlänge",
+      "wert": "700 mm"
+    },
+    {
+      "bezeichnung": "Ø Bohrer",
+      "wert": "100/150/200 & 300*/400* mm (*mit Verlängerung)"
+    },
+    {
+      "bezeichnung": "Gewicht",
+      "wert": "37 kg"
+    },
+    {
+      "bezeichnung": "Leistung",
+      "wert": "3,3 kW"
+    }
+  ],
+  "bild": "../../assets/maschinen/m-g400.jpg",
+  "beliebt": false,
+  "reihenfolge": 740
+}

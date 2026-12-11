@@ -1,0 +1,26 @@
+{
+  "name": "Tandemwalze Bomag BW 80AD-5",
+  "kategorie": "verdichten",
+  "einsatz": "Kleine Walze für Asphalt, Wege und Parkplätze",
+  "status": "anfrage",
+  "preis_tag": 130,
+  "preis_woche": 395,
+  "preis_monat": 1100,
+  "technische_daten": [
+    {
+      "bezeichnung": "Gewicht",
+      "wert": "1.550 kg"
+    },
+    {
+      "bezeichnung": "Arbeitsbreite",
+      "wert": "800 mm"
+    },
+    {
+      "bezeichnung": "Zentrifugalkraft",
+      "wert": "7/17 kN"
+    }
+  ],
+  "bild": "../../assets/maschinen/m-bw80ad5.jpg",
+  "beliebt": false,
+  "reihenfolge": 300
+}

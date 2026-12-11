@@ -1,0 +1,26 @@
+[
+  {
+    "id": "bagger",
+    "label": "Bagger"
+  },
+  {
+    "id": "radlader",
+    "label": "Radlader"
+  },
+  {
+    "id": "verdichten",
+    "label": "Verdichten"
+  },
+  {
+    "id": "transport",
+    "label": "Anhänger & Dumper"
+  },
+  {
+    "id": "strom",
+    "label": "Strom & Pumpen"
+  },
+  {
+    "id": "zubehoer",
+    "label": "Anbaugeräte & Werkzeug"
+  }
+]

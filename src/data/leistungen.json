@@ -1,0 +1,47 @@
+[
+  {
+    "titel": "Erdbau",
+    "text": "Geländeabtrag, Baugrubenaushub, Hinterfüllung und Geländemodellierung.",
+    "bild": "erdbau-0"
+  },
+  {
+    "titel": "Forstwegebau",
+    "text": "Alm- und Forstwege mit sauber verdichteter Stützberme.",
+    "bild": "forstweg-3"
+  },
+  {
+    "titel": "Straßenunterbau",
+    "text": "Tragfähiger Unterbau für Straßen, Zufahrten, Park- und Lagerplätze.",
+    "bild": "erdbau-1"
+  },
+  {
+    "titel": "Dammschüttungen",
+    "text": "Fachgerecht verdichtete Dämme, Aufschüttungen und Speicherteiche.",
+    "bild": "drohne"
+  },
+  {
+    "titel": "Transporte",
+    "text": "LKW und Tieflader für Schwertransporte, Schotter und Baumaterial.",
+    "bild": "transport-3"
+  },
+  {
+    "titel": "Kranarbeiten",
+    "text": "Heben und Versetzen schwerer Lasten mit unseren Ladekränen.",
+    "bild": "transport-4"
+  },
+  {
+    "titel": "Sprengarbeiten",
+    "text": "Felsabtrag und Sprengung, wo der Bagger nicht weiterkommt.",
+    "bild": "fels-0"
+  },
+  {
+    "titel": "Steinmauern",
+    "text": "Natursteinmauern zur Hangsicherung und Gestaltung.",
+    "bild": "mauer-1"
+  },
+  {
+    "titel": "Containerverleih",
+    "text": "Container von 7 bis 31 m³ – schnell gebracht mit unseren Hakengeräten.",
+    "bild": "container"
+  }
+]

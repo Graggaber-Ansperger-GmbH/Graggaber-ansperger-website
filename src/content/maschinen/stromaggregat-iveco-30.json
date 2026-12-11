@@ -1,0 +1,22 @@
+{
+  "name": "Stromaggregat Iveco 30",
+  "kategorie": "strom",
+  "einsatz": "Großes Aggregat für Baustellen und Veranstaltungen",
+  "status": "anfrage",
+  "preis_tag": 135,
+  "preis_woche": 425,
+  "preis_monat": 1260,
+  "technische_daten": [
+    {
+      "bezeichnung": "Gewicht",
+      "wert": "1.000 kg"
+    },
+    {
+      "bezeichnung": "Leistung",
+      "wert": "30 kVA"
+    }
+  ],
+  "bild": "../../assets/maschinen/m-iveco30.jpg",
+  "beliebt": false,
+  "reihenfolge": 490
+}

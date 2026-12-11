@@ -1,0 +1,26 @@
+{
+  "name": "Drehmuldenkipper Neuson 6001",
+  "kategorie": "transport",
+  "einsatz": "Dumper für größere Materialmengen",
+  "status": "anfrage",
+  "preis_tag": 200,
+  "preis_woche": 555,
+  "preis_monat": 1655,
+  "technische_daten": [
+    {
+      "bezeichnung": "Nutzlast",
+      "wert": "6.000 kg"
+    },
+    {
+      "bezeichnung": "Breite",
+      "wert": "2.095 mm"
+    },
+    {
+      "bezeichnung": "Leistung",
+      "wert": "85 PS"
+    }
+  ],
+  "bild": "../../assets/maschinen/m-n6001.jpg",
+  "beliebt": false,
+  "reihenfolge": 450
+}

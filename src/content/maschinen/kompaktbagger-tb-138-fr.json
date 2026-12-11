@@ -1,0 +1,26 @@
+{
+  "name": "Kompaktbagger TB 138 FR",
+  "kategorie": "bagger",
+  "einsatz": "Kompaktbagger für Arbeiten auf engem Raum",
+  "status": "anfrage",
+  "preis_tag": 200,
+  "preis_woche": 625,
+  "preis_monat": 1840,
+  "technische_daten": [
+    {
+      "bezeichnung": "Eigengewicht",
+      "wert": "3.860 kg"
+    },
+    {
+      "bezeichnung": "Breite",
+      "wert": "1.740 mm"
+    },
+    {
+      "bezeichnung": "Grabtiefe",
+      "wert": "3.420 mm"
+    }
+  ],
+  "bild": "../../assets/maschinen/m-tb138fr.jpg",
+  "beliebt": false,
+  "reihenfolge": 70
+}

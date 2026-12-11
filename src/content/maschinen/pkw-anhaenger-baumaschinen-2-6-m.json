@@ -1,0 +1,28 @@
+{
+  "name": "PKW-Anhänger Baumaschinen (2,6 m)",
+  "kategorie": "transport",
+  "einsatz": "Anhänger für kleine Baumaschinen",
+  "status": "anfrage",
+  "preis_tag": 85,
+  "technische_daten": [
+    {
+      "bezeichnung": "Innenlänge",
+      "wert": "2,6 m"
+    },
+    {
+      "bezeichnung": "Innenbreite",
+      "wert": "1,3 m"
+    },
+    {
+      "bezeichnung": "Eigengewicht",
+      "wert": "0,40 t"
+    },
+    {
+      "bezeichnung": "Führerschein",
+      "wert": "E zu B oder CE"
+    }
+  ],
+  "bild": "../../assets/maschinen/m-anh26.jpg",
+  "beliebt": false,
+  "reihenfolge": 370
+}

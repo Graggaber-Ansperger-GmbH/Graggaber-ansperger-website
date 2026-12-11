@@ -1,0 +1,26 @@
+{
+  "name": "Walzenzug BW 213",
+  "kategorie": "verdichten",
+  "einsatz": "Schwerer Walzenzug für Dämme und Forstwege",
+  "status": "anfrage",
+  "preis_tag": 320,
+  "preis_woche": 980,
+  "preis_monat": 2700,
+  "technische_daten": [
+    {
+      "bezeichnung": "Einsatzgewicht",
+      "wert": "12.700 kg"
+    },
+    {
+      "bezeichnung": "Arbeitsbreite",
+      "wert": "2.270 mm"
+    },
+    {
+      "bezeichnung": "Zentrifugalkraft",
+      "wert": "300/225 kN"
+    }
+  ],
+  "bild": "../../assets/maschinen/m-bw213.jpg",
+  "beliebt": false,
+  "reihenfolge": 340
+}

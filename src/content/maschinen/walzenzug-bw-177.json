@@ -1,0 +1,26 @@
+{
+  "name": "Walzenzug BW 177",
+  "kategorie": "verdichten",
+  "einsatz": "Walzenzug für Straßenbau und große Flächen",
+  "status": "anfrage",
+  "preis_tag": 290,
+  "preis_woche": 880,
+  "preis_monat": 2600,
+  "technische_daten": [
+    {
+      "bezeichnung": "Einsatzgewicht",
+      "wert": "7.800 kg"
+    },
+    {
+      "bezeichnung": "Arbeitsbreite",
+      "wert": "1.690 mm"
+    },
+    {
+      "bezeichnung": "Zentrifugalkraft",
+      "wert": "112/74 kN"
+    }
+  ],
+  "bild": "../../assets/maschinen/m-bw177.jpg",
+  "beliebt": false,
+  "reihenfolge": 330
+}

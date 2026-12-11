@@ -1,0 +1,25 @@
+{
+  "name": "Tandemwalze BW 80AD",
+  "kategorie": "verdichten",
+  "einsatz": "Kleine Walze für Asphalt, Wege und Parkplätze",
+  "status": "anfrage",
+  "preis_tag": 133,
+  "preis_woche": 405,
+  "preis_monat": 1130,
+  "technische_daten": [
+    {
+      "bezeichnung": "Einsatzgewicht",
+      "wert": "1.550 kg"
+    },
+    {
+      "bezeichnung": "Arbeitsbreite",
+      "wert": "800 mm"
+    },
+    {
+      "bezeichnung": "Verdichtungskraft",
+      "wert": "7/17 kN"
+    }
+  ],
+  "beliebt": false,
+  "reihenfolge": 310
+}

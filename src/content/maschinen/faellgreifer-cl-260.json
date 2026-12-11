@@ -1,0 +1,18 @@
+{
+  "name": "Fällgreifer CL-260",
+  "kategorie": "zubehoer",
+  "einsatz": "Bäume fällen und greifen mit dem Bagger",
+  "status": "anfrage",
+  "preis_tag": 133,
+  "preis_woche": 390,
+  "preis_monat": 1105,
+  "technische_daten": [
+    {
+      "bezeichnung": "Passend für",
+      "wert": "TB 290 / SK 140"
+    }
+  ],
+  "bild": "../../assets/maschinen/m-faell.jpg",
+  "beliebt": false,
+  "reihenfolge": 610
+}

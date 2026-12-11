@@ -1,0 +1,26 @@
+{
+  "name": "Minibagger TB 016",
+  "kategorie": "bagger",
+  "einsatz": "Minibagger für Leitungsgräben und Gartenarbeiten",
+  "status": "anfrage",
+  "preis_tag": 123,
+  "preis_woche": 405,
+  "preis_monat": 1210,
+  "technische_daten": [
+    {
+      "bezeichnung": "Eigengewicht",
+      "wert": "1.500 kg"
+    },
+    {
+      "bezeichnung": "Breite",
+      "wert": "980 (1.300*) mm"
+    },
+    {
+      "bezeichnung": "Grabtiefe",
+      "wert": "2.375 mm"
+    }
+  ],
+  "bild": "../../assets/maschinen/m-tb016.jpg",
+  "beliebt": false,
+  "reihenfolge": 30
+}

@@ -1,0 +1,26 @@
+{
+  "name": "Radlader WA70M",
+  "kategorie": "radlader",
+  "einsatz": "Kompakter Radlader zum Laden und Umsetzen – mit Schnellwechsler und Palettengabel",
+  "status": "anfrage",
+  "preis_tag": 250,
+  "preis_woche": 760,
+  "preis_monat": 2150,
+  "technische_daten": [
+    {
+      "bezeichnung": "Betriebsgewicht",
+      "wert": "5.300 kg"
+    },
+    {
+      "bezeichnung": "Arbeitsbreite",
+      "wert": "1.800 mm"
+    },
+    {
+      "bezeichnung": "Schaufelinhalt",
+      "wert": "1 m³"
+    }
+  ],
+  "bild": "../../assets/maschinen/m-wa70m.jpg",
+  "beliebt": true,
+  "reihenfolge": 130
+}

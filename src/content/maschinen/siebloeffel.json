@@ -1,0 +1,18 @@
+{
+  "name": "Sieblöffel",
+  "kategorie": "zubehoer",
+  "einsatz": "Sieben von Erde und Schotter direkt am Bagger",
+  "status": "anfrage",
+  "preis_tag": 200,
+  "preis_woche": 560,
+  "preis_monat": 1665,
+  "technische_daten": [
+    {
+      "bezeichnung": "Passend für",
+      "wert": "TB290 / 175W / 180FR / 1140 / 1160W / 2150 / SK 140"
+    }
+  ],
+  "bild": "../../assets/maschinen/m-sieb.jpg",
+  "beliebt": false,
+  "reihenfolge": 590
+}

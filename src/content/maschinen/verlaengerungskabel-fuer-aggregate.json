@@ -1,0 +1,17 @@
+{
+  "name": "Verlängerungskabel für Aggregate",
+  "kategorie": "strom",
+  "einsatz": "Zubehör für unsere Stromaggregate",
+  "status": "anfrage",
+  "preis_tag": 7,
+  "preis_woche": 27.5,
+  "preis_monat": 65,
+  "technische_daten": [
+    {
+      "bezeichnung": "Passend für",
+      "wert": "alle 3 Aggregate"
+    }
+  ],
+  "beliebt": false,
+  "reihenfolge": 500
+}

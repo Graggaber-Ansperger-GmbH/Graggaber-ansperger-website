@@ -1,0 +1,26 @@
+{
+  "name": "Kettenbagger TB 2150",
+  "kategorie": "bagger",
+  "einsatz": "Kettenbagger für große Erdbewegungen",
+  "status": "anfrage",
+  "preis_tag": 379,
+  "preis_woche": 1250,
+  "preis_monat": 3490,
+  "technische_daten": [
+    {
+      "bezeichnung": "Eigengewicht",
+      "wert": "15.850 kg"
+    },
+    {
+      "bezeichnung": "Breite",
+      "wert": "2.500 mm"
+    },
+    {
+      "bezeichnung": "Grabtiefe",
+      "wert": "5.195 mm"
+    }
+  ],
+  "bild": "../../assets/maschinen/m-tb2150.jpg",
+  "beliebt": false,
+  "reihenfolge": 110
+}

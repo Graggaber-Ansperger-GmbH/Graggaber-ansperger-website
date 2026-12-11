@@ -1,0 +1,19 @@
+# Build & Abhängigkeiten
+node_modules/
+dist/
+.astro/
+.netlify/
+
+# Alter Entwurf (nur lokal als Referenz)
+_entwurf/
+
+# System & Editor
+.DS_Store
+*.log
+.env
+.env.*
+.vscode/
+.idea/
+
+# Lokale Claude-Einstellungen
+.claude/

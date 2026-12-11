@@ -1,0 +1,30 @@
+{
+  "name": "Betonrüttler IRFU58",
+  "kategorie": "zubehoer",
+  "einsatz": "Verdichten von frischem Beton",
+  "status": "anfrage",
+  "preis_tag": 38,
+  "preis_woche": 130,
+  "preis_monat": 400,
+  "technische_daten": [
+    {
+      "bezeichnung": "Betriebsgewicht",
+      "wert": "19,8 kg"
+    },
+    {
+      "bezeichnung": "Durchmesser Flasche",
+      "wert": "57 mm"
+    },
+    {
+      "bezeichnung": "Wirkungsdurchmesser",
+      "wert": "85 cm"
+    },
+    {
+      "bezeichnung": "Spannung",
+      "wert": "230 V"
+    }
+  ],
+  "bild": "../../assets/maschinen/m-irfu58.jpg",
+  "beliebt": false,
+  "reihenfolge": 730
+}

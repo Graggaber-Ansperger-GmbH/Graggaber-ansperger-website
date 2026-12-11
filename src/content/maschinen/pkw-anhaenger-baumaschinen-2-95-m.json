@@ -1,0 +1,32 @@
+{
+  "name": "PKW-Anhänger Baumaschinen (2,95 m)",
+  "kategorie": "transport",
+  "einsatz": "Anhänger für Minibagger und Rüttelplatten",
+  "status": "anfrage",
+  "preis_tag": 85,
+  "technische_daten": [
+    {
+      "bezeichnung": "Innenlänge",
+      "wert": "2,95 m"
+    },
+    {
+      "bezeichnung": "Innenbreite",
+      "wert": "1,5 m"
+    },
+    {
+      "bezeichnung": "Eigengewicht",
+      "wert": "0,73 t"
+    },
+    {
+      "bezeichnung": "Nutzlast",
+      "wert": "2,77 t"
+    },
+    {
+      "bezeichnung": "Führerschein",
+      "wert": "E zu B oder CE"
+    }
+  ],
+  "bild": "../../assets/maschinen/m-anh295.jpg",
+  "beliebt": false,
+  "reihenfolge": 380
+}

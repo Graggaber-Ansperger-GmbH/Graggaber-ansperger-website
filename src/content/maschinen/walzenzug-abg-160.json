@@ -1,0 +1,26 @@
+{
+  "name": "Walzenzug ABG 160",
+  "kategorie": "verdichten",
+  "einsatz": "Walzenzug für Straßenbau und große Flächen",
+  "status": "anfrage",
+  "preis_tag": 267,
+  "preis_woche": 760,
+  "preis_monat": 2490,
+  "technische_daten": [
+    {
+      "bezeichnung": "Einsatzgewicht",
+      "wert": "6.400 kg"
+    },
+    {
+      "bezeichnung": "Arbeitsbreite",
+      "wert": "1.680 mm"
+    },
+    {
+      "bezeichnung": "Zentrifugalkraft",
+      "wert": "120/90 kN"
+    }
+  ],
+  "bild": "../../assets/maschinen/m-abg160.jpg",
+  "beliebt": false,
+  "reihenfolge": 320
+}

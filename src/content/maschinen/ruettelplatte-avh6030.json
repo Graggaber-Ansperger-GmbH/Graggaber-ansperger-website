@@ -1,0 +1,26 @@
+{
+  "name": "Rüttelplatte AVH6030",
+  "kategorie": "verdichten",
+  "einsatz": "Schwere Rüttelplatte für Schotter und Unterbau",
+  "status": "anfrage",
+  "preis_tag": 87,
+  "preis_woche": 225,
+  "preis_monat": 645,
+  "technische_daten": [
+    {
+      "bezeichnung": "Motor",
+      "wert": "Diesel"
+    },
+    {
+      "bezeichnung": "Arbeitsbreite",
+      "wert": "700 mm"
+    },
+    {
+      "bezeichnung": "Einsatzgewicht",
+      "wert": "500 kg"
+    }
+  ],
+  "bild": "../../assets/maschinen/m-avh6030.jpg",
+  "beliebt": false,
+  "reihenfolge": 250
+}

@@ -1,0 +1,25 @@
+{
+  "name": "Betonmischer Duplex 1000DFA",
+  "kategorie": "radlader",
+  "einsatz": "Betonmischschaufel für den Radlader WA200-5",
+  "status": "anfrage",
+  "preis_tag": 175,
+  "preis_woche": 540,
+  "preis_monat": 1550,
+  "technische_daten": [
+    {
+      "bezeichnung": "Arbeitsbreite",
+      "wert": "2.300 mm"
+    },
+    {
+      "bezeichnung": "Fassungsvermögen",
+      "wert": "1,0 m³"
+    },
+    {
+      "bezeichnung": "Passend für",
+      "wert": "WA200-5"
+    }
+  ],
+  "beliebt": false,
+  "reihenfolge": 170
+}

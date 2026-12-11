@@ -1,0 +1,200 @@
+# Website Graggaber & Ansperger
+
+Website der **Graggaber & Ansperger GmbH**, des **Lungauer Baumaschinenverleihs** und des **Lungauer Getränkeservice** unter **www.graggaber-ansperger.at**.
+
+- Gebaut mit [Astro](https://astro.build): jede Seite und jede Mietmaschine ist eine eigene HTML-Seite.
+- Gehostet auf **Netlify**, der Quellcode liegt auf **GitHub**.
+- Der Mietkatalog wird im **CMS unter `/admin`** gepflegt (Decap CMS, Anmeldung über DecapBridge).
+- Die Anfrageformulare laufen über **Netlify Forms**.
+
+---
+
+## 1. Inhalte pflegen (für Mitarbeiter)
+
+### Maschinenstatus ändern
+
+1. **https://www.graggaber-ansperger.at/admin/** öffnen und mit E-Mail und Passwort anmelden.
+2. Links **Mietkatalog** wählen. Über **Filtern nach** sehen Sie z. B. nur die vermieteten Geräte, über **Gruppieren nach** die Geräte nach Kategorie.
+3. Die Maschine anklicken.
+4. Bei **Status** eines wählen:
+   - **Verfügbar**: grünes Schild „Verfügbar“.
+   - **Auf Anfrage**: Standard.
+   - **Vermietet**: zusätzlich **Vermietet bis** ausfüllen. Nach diesem Datum zeigt die Website von selbst wieder „Auf Anfrage“.
+5. Oben auf **Veröffentlichen → Jetzt veröffentlichen** klicken.
+6. Nach **1–2 Minuten** ist die Änderung auf der Website.
+
+### Weitere Änderungen im CMS
+
+| Was | Wo |
+|---|---|
+| Preise (Tag/Woche/Monat), technische Daten, Bild | Mietkatalog → Maschine |
+| Neue Maschine | Mietkatalog → **+ Maschine**. Aus dem Namen entsteht die Adresse, z. B. `/baumaschinen-mieten/minibagger-tb-108/`. |
+| Maschine auf der Startseite zeigen | Häkchen **„Beliebtes Gerät“** |
+| Reihenfolge im Katalog | Feld **Reihenfolge**: kleinere Zahl steht weiter vorne |
+| WhatsApp-Nummer, Referenzliste, Stellenangebote | **Einstellungen → Allgemein, Referenzen & Jobs** |
+
+> **Tipp:** Benennen Sie eine bestehende Maschine nicht um, nur weil ein Tippfehler drin ist. Die Adresse der Seite bleibt dabei gleich, Google kennt sie schon. Für ein neues Modell legen Sie lieber eine neue Maschine an.
+
+Texte auf den übrigen Seiten (Leistungen, Eventpakete, Impressum usw.) stehen im Code unter `src/pages/` bzw. `src/data/`.
+
+---
+
+## 2. Projektstruktur
+
+```
+src/
+  content/maschinen/   eine JSON-Datei pro Mietmaschine (vom CMS gepflegt)
+  data/                Kategorien, Leistungen, Referenzen, Marken, Einstellungen
+  assets/img/          Fotos, Logos, Markenlogos (werden automatisch als WebP optimiert)
+  assets/maschinen/    Maschinenbilder (Uploads aus dem CMS landen hier)
+  pages/               eine Datei pro Seite; [slug].astro erzeugt die Maschinenseiten
+  layouts/Layout.astro Kopf, Navigation, Fuß, SEO-Metadaten, Schema.org
+  scripts/main.ts      Interaktion: Menüs, Filter, Formulare, Cookie-Hinweis, Karte
+  styles/site.css      Design aus dem Entwurf (unverändert)
+  styles/additions.css kleine Ergänzungen dazu
+public/admin/          CMS (index.html + config.yml)
+netlify.toml           Build, 301-Weiterleitungen, Header
+```
+
+## 3. Lokal arbeiten
+
+Voraussetzung: Node.js 22.23 oder neuer (empfohlen 24, siehe `.nvmrc`).
+
+```bash
+npm install
+```
+
+```bash
+npm run dev
+```
+
+Die Website läuft dann auf http://localhost:4321.
+
+- `npm run build` baut die fertige Website nach `dist/`.
+- `npm run preview` zeigt den Build an.
+- `npm run check` prüft die Typen.
+- **CMS lokal testen, ohne Anmeldung:** in einem zweiten Terminal `npm run cms` starten, dann http://localhost:4321/admin/ öffnen. Änderungen landen direkt in den lokalen Dateien.
+
+---
+
+## 4. Einmalige Einrichtung
+
+### 4.1 GitHub
+
+1. Eine **GitHub-Organisation auf die Firma** anlegen, nicht auf ein Privatkonto, z. B. `graggaber-ansperger`.
+2. Darin das Repository `graggaber-ansperger-website` (privat) anlegen und den Code pushen:
+   ```bash
+   git remote add origin https://github.com/ORGANISATION/graggaber-ansperger-website.git
+   ```
+   ```bash
+   git push -u origin main
+   ```
+
+### 4.2 Netlify
+
+1. Auf netlify.com **Add new site → Import an existing project → GitHub** wählen und das Repository auswählen. Build-Befehl und Ordner kommen aus `netlify.toml`.
+2. **Formulare aktivieren:** Unter **Forms → Enable form detection**, danach einmal neu deployen (**Deploys → Trigger deploy**).
+3. **E-Mail-Benachrichtigungen** unter **Site configuration → Notifications → Emails and webhooks → Form submission notifications → Add notification → Email notification**. Pro Formular eine Benachrichtigung anlegen:
+
+   | Formular | Empfänger |
+   |---|---|
+   | `erdbau-anfrage` | office@graggaber-ansperger.at |
+   | `mietanfrage` | info@lungauer-baumaschinenverleih.at |
+   | `getraenke-anfrage` | office@luges.at |
+   | `kontakt` | office@graggaber-ansperger.at |
+
+   Der Betreff kommt von der Website, z. B. „Mietanfrage – Minibagger TB 108“.
+4. **Spam:** Netlify filtert automatisch, zusätzlich hat jedes Formular ein unsichtbares Prüffeld. Verdächtige Einsendungen stehen unter **Forms → Spam**.
+5. **Mengen:** Wie viele Einsendungen frei sind, hängt vom Netlify-Tarif ab. Das steht unter **Forms → Usage**.
+
+### 4.3 Domains
+
+1. **Domain management → Add a domain:** `www.graggaber-ansperger.at` als **Primary domain** eintragen. `graggaber-ansperger.at` leitet Netlify dann automatisch weiter.
+2. Zusätzlich als **Domain alias** eintragen: `lungauer-baumaschinenverleih.at`, `www.lungauer-baumaschinenverleih.at`, `luges.at`, `www.luges.at`.
+3. Beim Domain-Anbieter die DNS-Einträge setzen, die Netlify anzeigt. Netlify stellt das HTTPS-Zertifikat danach automatisch aus.
+4. Die Weiterleitungen der Zusatzdomains stehen schon in `netlify.toml`:
+   - lungauer-baumaschinenverleih.at → `/baumaschinen-mieten/`
+   - luges.at → `/getraenke-events/`
+
+> **E-Mail nicht kaputtmachen:** Beim Umstellen der DNS-Einträge nur die Einträge für die Website ändern (A/ALIAS bzw. CNAME für `@` und `www`). Die **MX-Einträge** für die E-Mail-Postfächer bleiben unverändert.
+
+### 4.4 CMS-Anmeldung (DecapBridge)
+
+1. Auf **decapbridge.com** ein Konto anlegen. Der Gratis-Tarif reicht: 3 Websites, 10 Mitarbeiter pro Website.
+2. Auf GitHub einen **Fine-grained Token** erstellen: nur für dieses Repository, Berechtigung **Contents: Read and write**. Bei einer Organisation muss sie den Token eventuell freigeben (**Organisation → Settings → Personal access tokens**).
+3. In DecapBridge **Add site** wählen und Folgendes eintragen:
+   - Anbieter GitHub, Repository `ORGANISATION/graggaber-ansperger-website`
+   - den Token
+   - die CMS-Adresse `https://www.graggaber-ansperger.at/admin/index.html`
+   - Anmeldeart **Classic** (E-Mail + Passwort)
+4. DecapBridge zeigt danach eine fertige `config.yml`. Daraus **nur den `backend:`-Block** in `public/admin/config.yml` übernehmen. Er ersetzt den Platzhalter-Block mit `DECAPBRIDGE-SITE-ID`. Danach committen und pushen.
+5. Unter **Manage collaborators** die Mitarbeiter per E-Mail einladen. Sie bekommen eine Einladung und legen ihr Passwort selbst fest.
+
+---
+
+## 5. Weiterleitungen von der alten Website
+
+Alle 14 Adressen der bisherigen graggaber-ansperger.at (aus der alten Sitemap) leiten mit **301** auf die passende neue Seite weiter. So bleiben Google-Rankings und Lesezeichen erhalten.
+
+| Alt | Neu |
+|---|---|
+| `/graggaber-ansperger` | `/erdbau/` |
+| `/unser-geraetepark` | `/erdbau/#geraetepark` |
+| `/stellenangebote` | `/erdbau/#jobs` |
+| `/lungauer-baumaschinen-verleih` | `/baumaschinen-mieten/` |
+| `/unser-mietpark` | `/baumaschinen-mieten/#katalog` |
+| `/mietbedingungen` | `/baumaschinen-mieten/mietbedingungen/` |
+| `/lungauer-getränkeservice` | `/getraenke-events/` |
+| `/sortiment` | `/getraenke-events/#sortiment` |
+| `/unsere-mitarbeiter` | `/ueber-uns/` |
+| `/broschüre` | `/` |
+| `/kontakt`, `/impressum`, `/datenschutz` | dieselbe Seite mit `/` am Ende (macht Netlify automatisch) |
+
+**Nach dem Go-live prüfen**, jede Zeile muss `301` und die neue Adresse zeigen:
+
+```bash
+for p in graggaber-ansperger unser-geraetepark stellenangebote lungauer-baumaschinen-verleih unser-mietpark mietbedingungen lungauer-getr%C3%A4nkeservice sortiment unsere-mitarbeiter brosch%C3%BCre kontakt impressum datenschutz; do curl -s -o /dev/null -w "/$p → %{http_code} %{redirect_url}\n" "https://www.graggaber-ansperger.at/$p"; done
+```
+
+---
+
+## 6. Google Search Console & Sitemap
+
+Die Sitemap entsteht bei jedem Build automatisch unter **https://www.graggaber-ansperger.at/sitemap-index.xml**. Sie enthält alle Seiten und alle Maschinen, ohne `/admin` und die Danke-Seite. In der `robots.txt` ist sie ebenfalls eingetragen.
+
+**Einmalig nach dem Go-live:**
+
+1. https://search.google.com/search-console öffnen und mit dem Google-Konto der Firma anmelden.
+2. **Property hinzufügen → Domain** wählen und `graggaber-ansperger.at` eingeben. Das deckt www und alle Unterseiten ab.
+3. Den angezeigten **TXT-Eintrag** beim Domain-Anbieter im DNS hinzufügen und auf **Bestätigen** klicken. Das kann bis zu einer Stunde dauern.
+4. Links **Sitemaps** wählen, `sitemap-index.xml` eintragen und **Senden** klicken.
+5. Falls die alte Website schon eine Property hatte: Die alte `sitemap.xml` dort **nicht** löschen. Google lernt über sie die 301-Weiterleitungen schneller kennen. Nach etwa 3 Monaten kann sie entfernt werden.
+6. Mit **URL-Prüfung** die Startseite und 2–3 Maschinenseiten testen und **Indexierung beantragen** klicken.
+7. In den nächsten Wochen unter **Seiten** prüfen, ob die neuen Adressen indexiert werden. Mit dem Test für **Rich-Suchergebnisse** (search.google.com/test/rich-results) lässt sich prüfen, ob Google die strukturierten Daten erkennt: Firma, Produkte, Brotkrumen und FAQ.
+
+**Zusatzdomains:** lungauer-baumaschinenverleih.at und luges.at brauchen keine eigene Sitemap, sie leiten nur weiter. Gab es für sie Properties in der Search Console, dort unter **Einstellungen → Adressänderung** auf www.graggaber-ansperger.at umziehen.
+
+---
+
+## 7. Vor dem Go-live: offene Platzhalter
+
+Gelb markierte Platzhalter (`[…]`) sind auf der Website absichtlich noch sichtbar. Sie müssen vor dem Go-live gefüllt werden:
+
+| Platzhalter | Wo ändern |
+|---|---|
+| `[WHATSAPP-NUMMER]` | CMS → Einstellungen |
+| `[STELLENBEZEICHNUNG]`, `[ARBEITSZEIT]`, `[ANFORDERUNGEN]`, `[GEHALT]` | CMS → Einstellungen → Stellenangebote |
+| `[Teamfoto ergänzen]` | `src/pages/erdbau.astro` |
+| `[ANTWORT bestätigen]` („Kann ich als Privatperson mieten?“) | `src/pages/baumaschinen-mieten/index.astro` |
+| `[Mietdauer prüfen]` (4 Geräte mit nur einem Preis) | CMS → Maschine → Wochen-/Monatspreis ergänzen |
+| `[FOTO]` (6 Geräte ohne Bild) | CMS → Maschine → Bild |
+| `[PAKETINHALT]` (Eventpakete) | `src/pages/getraenke-events.astro` |
+| `[FIRMENGESCHICHTE …]` | `src/pages/ueber-uns.astro` |
+| `[NAME]` Geschäftsführung, Aufsichtsbehörde, Bildnachweise `[prüfen]` | `src/pages/impressum.astro` |
+| `[Datenschutztexte rechtlich prüfen lassen]` | `src/pages/datenschutz.astro` |
+
+Mit diesem Befehl lassen sich alle restlichen Platzhalter finden:
+
+```bash
+grep -rnoE '\[[A-ZÄÖÜ][^]]*\]' src
+```

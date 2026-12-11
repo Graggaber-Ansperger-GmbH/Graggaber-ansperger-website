@@ -1,0 +1,26 @@
+{
+  "name": "Drehmuldenkipper Neuson DW50",
+  "kategorie": "transport",
+  "einsatz": "Dumper für größere Materialmengen",
+  "status": "anfrage",
+  "preis_tag": 188,
+  "preis_woche": 540,
+  "preis_monat": 1610,
+  "technische_daten": [
+    {
+      "bezeichnung": "Nutzlast",
+      "wert": "5.000 kg"
+    },
+    {
+      "bezeichnung": "Breite",
+      "wert": "1.905 mm"
+    },
+    {
+      "bezeichnung": "Leistung",
+      "wert": "60 PS"
+    }
+  ],
+  "bild": "../../assets/maschinen/m-dw50.jpg",
+  "beliebt": false,
+  "reihenfolge": 440
+}

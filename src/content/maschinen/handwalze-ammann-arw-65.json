@@ -1,0 +1,26 @@
+{
+  "name": "Handwalze Ammann ARW 65",
+  "kategorie": "verdichten",
+  "einsatz": "Handgeführte Walze für Gehwege und Asphalt-Ausbesserungen",
+  "status": "anfrage",
+  "preis_tag": 87,
+  "preis_woche": 225,
+  "preis_monat": 645,
+  "technische_daten": [
+    {
+      "bezeichnung": "Einsatzgewicht",
+      "wert": "687 kg"
+    },
+    {
+      "bezeichnung": "Arbeitsbreite",
+      "wert": "650 mm"
+    },
+    {
+      "bezeichnung": "Verdichtungskraft",
+      "wert": "18 kN"
+    }
+  ],
+  "bild": "../../assets/maschinen/m-arw65.jpg",
+  "beliebt": false,
+  "reihenfolge": 280
+}

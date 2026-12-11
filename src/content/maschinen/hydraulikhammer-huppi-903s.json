@@ -1,0 +1,30 @@
+{
+  "name": "Hydraulikhammer Huppi 903S",
+  "kategorie": "zubehoer",
+  "einsatz": "Schwerer Hammer für Fels am großen Bagger",
+  "status": "anfrage",
+  "preis_tag": 300,
+  "preis_woche": 835,
+  "preis_monat": 2390,
+  "technische_daten": [
+    {
+      "bezeichnung": "Eigengewicht",
+      "wert": "940 kg"
+    },
+    {
+      "bezeichnung": "Meißel",
+      "wert": "105 mm"
+    },
+    {
+      "bezeichnung": "Passend für",
+      "wert": "TB 2150"
+    },
+    {
+      "bezeichnung": "Mit Bagger gemietet",
+      "wert": "€ 200 / € 555 / € 1.595"
+    }
+  ],
+  "bild": "../../assets/maschinen/m-huppi903.jpg",
+  "beliebt": false,
+  "reihenfolge": 690
+}

@@ -1,0 +1,26 @@
+{
+  "name": "Minibagger TB 216ÜB",
+  "kategorie": "bagger",
+  "einsatz": "Minibagger für Leitungsgräben und Fundamente",
+  "status": "anfrage",
+  "preis_tag": 123,
+  "preis_woche": 405,
+  "preis_monat": 1210,
+  "technische_daten": [
+    {
+      "bezeichnung": "Eigengewicht",
+      "wert": "1.860 kg"
+    },
+    {
+      "bezeichnung": "Breite",
+      "wert": "985 mm"
+    },
+    {
+      "bezeichnung": "Grabtiefe",
+      "wert": "2.390 mm"
+    }
+  ],
+  "bild": "../../assets/maschinen/m-tb216ub.jpg",
+  "beliebt": false,
+  "reihenfolge": 40
+}

@@ -1,0 +1,26 @@
+{
+  "name": "Radlader WA80M",
+  "kategorie": "radlader",
+  "einsatz": "Radlader für Schüttgut und Paletten – mit Schnellwechsler und Palettengabel",
+  "status": "anfrage",
+  "preis_tag": 270,
+  "preis_woche": 800,
+  "preis_monat": 2300,
+  "technische_daten": [
+    {
+      "bezeichnung": "Betriebsgewicht",
+      "wert": "5.800 kg"
+    },
+    {
+      "bezeichnung": "Arbeitsbreite",
+      "wert": "1.900 mm"
+    },
+    {
+      "bezeichnung": "Schaufelinhalt",
+      "wert": "1,25 m³"
+    }
+  ],
+  "bild": "../../assets/maschinen/m-wa80m.jpg",
+  "beliebt": false,
+  "reihenfolge": 140
+}

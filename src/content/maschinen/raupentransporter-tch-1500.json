@@ -1,0 +1,26 @@
+{
+  "name": "Raupentransporter TCH 1500",
+  "kategorie": "transport",
+  "einsatz": "Raupendumper für Material im unwegsamen Gelände",
+  "status": "anfrage",
+  "preis_tag": 118,
+  "preis_woche": 360,
+  "preis_monat": 940,
+  "technische_daten": [
+    {
+      "bezeichnung": "Nutzlast",
+      "wert": "1.280 kg"
+    },
+    {
+      "bezeichnung": "Breite",
+      "wert": "1.080 mm"
+    },
+    {
+      "bezeichnung": "Leistung",
+      "wert": "21,5 PS"
+    }
+  ],
+  "bild": "../../assets/maschinen/m-tch1500.jpg",
+  "beliebt": false,
+  "reihenfolge": 400
+}

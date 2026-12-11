@@ -1,0 +1,22 @@
+{
+  "name": "Aufbruchhammer TEX190PE",
+  "kategorie": "strom",
+  "einsatz": "Druckluft-Hammer zum Aufbrechen von Beton und Asphalt",
+  "status": "anfrage",
+  "preis_tag": 34,
+  "preis_woche": 135,
+  "preis_monat": 430,
+  "technische_daten": [
+    {
+      "bezeichnung": "Luftverbrauch",
+      "wert": "1,6 m³"
+    },
+    {
+      "bezeichnung": "Gewicht",
+      "wert": "20 kg"
+    }
+  ],
+  "bild": "../../assets/maschinen/m-tex190.jpg",
+  "beliebt": false,
+  "reihenfolge": 550
+}

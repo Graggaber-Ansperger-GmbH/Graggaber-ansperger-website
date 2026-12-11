@@ -1,0 +1,32 @@
+{
+  "name": "Kühlanhänger",
+  "kategorie": "transport",
+  "einsatz": "Kühlanhänger für Feste und Veranstaltungen",
+  "status": "anfrage",
+  "preis_tag": 100,
+  "technische_daten": [
+    {
+      "bezeichnung": "Länge",
+      "wert": "4,66 m"
+    },
+    {
+      "bezeichnung": "Breite",
+      "wert": "2,36 m"
+    },
+    {
+      "bezeichnung": "Gewicht",
+      "wert": "0,87 t"
+    },
+    {
+      "bezeichnung": "Nutzlast",
+      "wert": "2,12 t"
+    },
+    {
+      "bezeichnung": "Führerschein",
+      "wert": "E zu B oder CE"
+    }
+  ],
+  "bild": "../../assets/maschinen/m-kuehl.jpg",
+  "beliebt": false,
+  "reihenfolge": 390
+}

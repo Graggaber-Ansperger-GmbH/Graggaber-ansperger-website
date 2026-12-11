@@ -1,0 +1,26 @@
+{
+  "name": "Rüttelplatte BP 20/50D",
+  "kategorie": "verdichten",
+  "einsatz": "Leichte Diesel-Rüttelplatte für Wege und Zufahrten",
+  "status": "anfrage",
+  "preis_tag": 41,
+  "preis_woche": 110,
+  "preis_monat": 240,
+  "technische_daten": [
+    {
+      "bezeichnung": "Motor",
+      "wert": "Diesel"
+    },
+    {
+      "bezeichnung": "Arbeitsbreite",
+      "wert": "500 mm"
+    },
+    {
+      "bezeichnung": "Einsatzgewicht",
+      "wert": "95 kg"
+    }
+  ],
+  "bild": "../../assets/maschinen/m-bp2050d.jpg",
+  "beliebt": true,
+  "reihenfolge": 220
+}

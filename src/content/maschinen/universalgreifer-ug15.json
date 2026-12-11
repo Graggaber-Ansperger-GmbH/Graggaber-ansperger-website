@@ -1,0 +1,18 @@
+{
+  "name": "Universalgreifer UG15",
+  "kategorie": "zubehoer",
+  "einsatz": "Greifer für Steine, Holz und Abbruch",
+  "status": "anfrage",
+  "preis_tag": 205,
+  "preis_woche": 585,
+  "preis_monat": 1725,
+  "technische_daten": [
+    {
+      "bezeichnung": "Passend für",
+      "wert": "TB2150 / Kobelco SK140"
+    }
+  ],
+  "bild": "../../assets/maschinen/m-ug15.jpg",
+  "beliebt": false,
+  "reihenfolge": 580
+}

@@ -1,0 +1,26 @@
+{
+  "name": "Radlader WA200-5",
+  "kategorie": "radlader",
+  "einsatz": "Großer Radlader für viel Schüttgut",
+  "status": "anfrage",
+  "preis_tag": 385,
+  "preis_woche": 1650,
+  "preis_monat": 3850,
+  "technische_daten": [
+    {
+      "bezeichnung": "Eigengewicht",
+      "wert": "11.700 kg"
+    },
+    {
+      "bezeichnung": "Arbeitsbreite",
+      "wert": "2.540 mm"
+    },
+    {
+      "bezeichnung": "Schaufelinhalt",
+      "wert": "2 m³"
+    }
+  ],
+  "bild": "../../assets/maschinen/m-wa200.jpg",
+  "beliebt": false,
+  "reihenfolge": 150
+}

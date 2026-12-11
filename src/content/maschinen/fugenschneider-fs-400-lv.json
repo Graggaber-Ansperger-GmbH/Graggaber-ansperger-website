@@ -1,0 +1,30 @@
+{
+  "name": "Fugenschneider FS 400 LV",
+  "kategorie": "zubehoer",
+  "einsatz": "Gerade Schnitte in Asphalt und Beton",
+  "status": "anfrage",
+  "preis_tag": 67,
+  "preis_woche": 240,
+  "preis_monat": 600,
+  "technische_daten": [
+    {
+      "bezeichnung": "Motor",
+      "wert": "Benzin"
+    },
+    {
+      "bezeichnung": "Schnitttiefe",
+      "wert": "165 mm"
+    },
+    {
+      "bezeichnung": "Gewicht",
+      "wert": "99 kg"
+    },
+    {
+      "bezeichnung": "Verschleißpauschale",
+      "wert": "€ 3,00 pro Tag"
+    }
+  ],
+  "bild": "../../assets/maschinen/m-fs400.jpg",
+  "beliebt": false,
+  "reihenfolge": 780
+}

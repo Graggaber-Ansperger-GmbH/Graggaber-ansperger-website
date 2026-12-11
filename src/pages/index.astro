@@ -1,0 +1,123 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Img from "../components/Img.astro";
+import MachineCard from "../components/MachineCard.astro";
+import Marquee from "../components/Marquee.astro";
+import { allMachines, brandCount } from "../lib/counts";
+
+const machines = await allMachines();
+const featured = machines.filter((m) => m.data.beliebt);
+---
+<Layout
+  title="Erdbau, Baumaschinen & Getränke im Lungau | Graggaber & Ansperger, Unternberg"
+  description="Erdbau Unternberg, Bagger mieten im Lungau und Getränkeservice Lungau – drei Familienbetriebe aus Unternberg, ein Ansprechpartner."
+  world="ga"
+  bodyClass="load"
+>
+  <!-- 1 · Hero -->
+  <div class="hhero">
+    <Img k="transport-4" size="full" eager fetchpriority="high" data-parallax />
+    <div class="tc">
+      <h1 class="d1"><span class="ln-i">Erdbau, Baumaschinen und Getränke –</span> <span class="ln-i" style="animation-delay:.12s">aus einer Hand im Lungau.</span></h1>
+      <p class="sub">Drei Familienbetriebe im Gewerbegebiet Unternberg.</p>
+      <a class="btn btn-white" href="#betriebe">Betrieb wählen</a>
+    </div>
+  </div>
+
+  <!-- 2 · Die drei Betriebe -->
+  <section class="sec" id="betriebe">
+    <div class="wrap">
+      <h2 class="d2 center" style="margin-bottom:14px">Drei Betriebe. Ein Ansprechpartner.</h2>
+      <p class="lede center" style="margin:0 auto 56px">Wählen Sie, womit wir Ihnen helfen dürfen.</p>
+      <div class="co3">
+        <a class="co" href="/erdbau/" style="--c:var(--blue)">
+          <div class="co-logo"><Img k="logo-ga" alt="Graggaber & Ansperger GmbH" size="logo" /></div>
+          <div class="co-img"><Img k="hero-erdbau" /></div>
+          <div class="co-b">
+            <h3 class="d3">Erdbau</h3>
+            <p>Erdbau, Forstwege, Straßenunterbau, Transporte, Kranarbeiten und Sprengarbeiten.</p>
+            <span class="co-go">Zum Erdbau</span>
+          </div>
+        </a>
+        <a class="co" href="/baumaschinen-mieten/" style="--c:var(--orange)">
+          <div class="co-logo"><Img k="logo-lbv" alt="Lungauer Baumaschinenverleih" size="logo" /></div>
+          <div class="co-img" style="background:var(--stone)"><Img k="cut-tb210r" style="object-fit:contain;padding:8% 18%" /></div>
+          <div class="co-b">
+            <h3 class="d3">Baumaschinen mieten</h3>
+            <p>Bagger, Radlader, Walzen, Anhänger, Aggregate und Zubehör – mit Preisen.</p>
+            <span class="co-go">Zum Mietkatalog</span>
+          </div>
+        </a>
+        <a class="co" href="/getraenke-events/" style="--c:var(--yellow)">
+          <div class="co-logo"><Img k="logo-luges" alt="Lungauer Getränkeservice" size="logo" style="border-radius:6px" /></div>
+          <div class="co-img"><Img k="s-zapfen2" /><span class="symb">Symbolfoto</span></div>
+          <div class="co-b">
+            <h3 class="d3">Getränke &amp; Events</h3>
+            <p>Getränkelieferung für Gastro und Hotels, Leihinventar für Feste und Vereine.</p>
+            <span class="co-go">Zu Getränke &amp; Events</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · Erdbau -->
+  <section class="sec bg-stone chap-sec">
+    <div class="wrap chap">
+      <div class="chap-t">
+        <Img class="chap-logo" k="logo-ga" alt="Graggaber & Ansperger GmbH" size="logo" />
+        <h2 class="d2">Vom Aushub bis zur Steinmauer.</h2>
+        <p class="lede">Mit eigenem Fuhrpark, eigenen Maschinen und Material aus dem eigenen Schotterwerk in Lintsching.</p>
+        <ul class="ticks" style="--c:var(--blue)"><li>Forstwege und Almwege</li><li>Speicherteiche und Pistenbau</li><li>Container von 7 bis 31 m³</li></ul>
+        <div class="btns"><a class="btn" style="background:var(--blue-deep);color:#fff" href="/erdbau/">Erdbau entdecken</a><a class="btn btn-line" href="/erdbau/#erdbau-anfrage">Projekt anfragen</a></div>
+      </div>
+      <div class="chap-m"><Img k="drohne" alt="Luftaufnahme einer Erdbaustelle" size="half" /></div>
+    </div>
+  </section>
+
+  <!-- 4 · Baumaschinen -->
+  <section class="sec chap-sec">
+    <div class="wrap">
+      <div class="chap rev">
+        <div class="chap-t">
+          <Img class="chap-logo" k="logo-lbv" alt="Lungauer Baumaschinenverleih" size="logo" />
+          <h2 class="d2"><span>{machines.length}</span> Geräte. Ein Anruf.</h2>
+          <p class="lede">Vom Minibagger bis zum Walzenzug – abholen oder liefern lassen.</p>
+          <ul class="ticks" style="--c:var(--orange)"><li>Preise pro Tag, Woche und Monat</li><li>Für Profis und Privatpersonen</li><li>Zustellung im ganzen Lungau</li></ul>
+          <div class="btns"><a class="btn" style="background:var(--orange);color:#111" href="/baumaschinen-mieten/">Zum Mietkatalog</a><a class="btn btn-line" href="/baumaschinen-mieten/#miet-anfrage">Maschine anfragen</a></div>
+        </div>
+        <div class="chap-m stagewrap"><div class="stage" data-stage><span class="disc"></span><div class="obj"><Img k="cut-tb260" alt="Kompaktbagger TB 260" size="half" /></div></div></div>
+      </div>
+      <h3 class="h4 center" style="margin:72px 0 24px">Beliebte Geräte</h3>
+      <div class="pgrid pgrid-3" id="featured">{featured.map((m) => <MachineCard m={m} />)}</div>
+    </div>
+  </section>
+
+  <!-- 5 · Getränke -->
+  <section class="sec bg-yellow chap-sec">
+    <div class="wrap chap">
+      <div class="chap-t">
+        <span class="chap-logo-dark"><Img k="logo-luges" alt="Lungauer Getränkeservice" size="logo" /></span>
+        <h2 class="d2">Getränke für Gastro, Hotels und Ihr Fest.</h2>
+        <p class="lede" style="color:#222">Jede Woche unterwegs – vom Lungau über Katschberg und Obertauern bis zur Turracher Höhe.</p>
+        <ul class="ticks" style="--c:#111"><li>Über <span>{brandCount}</span> Marken im Sortiment</li><li>Festgarnituren, Schankwagen, Kühlschränke</li><li>Eventpakete für Feste und Hochzeiten</li></ul>
+        <div class="btns"><a class="btn" style="background:#111;color:var(--yellow)" href="/getraenke-events/">Getränke &amp; Events</a><a class="btn btn-line" href="/getraenke-events/#fest-anfrage">Fest anfragen</a></div>
+      </div>
+      <div class="chap-m"><Img k="s-verein" size="half" /><span class="symb">Symbolfoto</span></div>
+    </div>
+    <Marquee row={0} style="margin-top:72px" />
+  </section>
+
+  <!-- 6 · Kontakt -->
+  <section class="sec">
+    <div class="wrap">
+      <h2 class="d2 center" style="margin-bottom:56px">So erreichen Sie uns.</h2>
+      <div class="ct3">
+        <div style="--c:var(--blue)"><Img k="logo-ga" alt="Graggaber & Ansperger GmbH" size="logo" /><a class="ct-tel" href="tel:+4364742421">+43 6474 2421</a><p>office@graggaber-ansperger.at</p><p class="muted">Büro Mo–Do 7–12 und 12:30–16 Uhr, Fr 7–12 Uhr</p></div>
+        <div style="--c:var(--orange)"><Img k="logo-lbv" alt="Lungauer Baumaschinenverleih" size="logo" /><a class="ct-tel" href="tel:+4367683977100">+43 676 83 977 100</a><p>info@lungauer-baumaschinenverleih.at</p><p class="muted">Mo–Fr 7–12 und 13–17 Uhr</p></div>
+        <div style="--c:var(--yellow)"><Img k="logo-luges" alt="Lungauer Getränkeservice" size="logo" style="border-radius:6px" /><a class="ct-tel" href="tel:+436474242116">+43 6474 2421-16</a><p>office@luges.at</p><p class="muted">Mo–Fr 7–16 Uhr</p></div>
+      </div>
+      <p class="center" style="margin-top:36px"><a class="tlink" href="/kontakt/">Anfahrt und alle Details</a></p>
+    </div>
+  </section>
+</Layout>
