@@ -2,7 +2,7 @@
   "name": "Wasserpumpe 230 V",
   "kategorie": "strom",
   "einsatz": "Pumpe für Baugruben und überflutete Keller",
-  "status": "anfrage",
+  "status": "🟡 Auf Anfrage",
   "preis_tag": 25,
   "preis_woche": 100,
   "preis_monat": 300,

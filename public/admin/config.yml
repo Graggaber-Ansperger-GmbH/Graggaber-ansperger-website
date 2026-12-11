@@ -35,7 +35,7 @@ local_backend: true
 locale: de
 site_url: https://www.graggaber-ansperger.at
 display_url: https://www.graggaber-ansperger.at
-logo_url: /favicon.png
+logo_url: /admin/logo.png
 
 # Standard-Ablage für Bilder (Maschinenbilder haben eine eigene Ablage, siehe unten)
 media_folder: src/assets/maschinen
@@ -50,7 +50,7 @@ collections:
   - name: maschinen
     label: Mietkatalog
     label_singular: Maschine
-    description: "Status, Preise und Daten der Mietgeräte. Nach dem Speichern ist die Änderung in 1–2 Minuten auf der Website."
+    description: "Maschine anklicken → Status ändern → oben auf „Veröffentlichen“ → „Jetzt veröffentlichen“. Nach 1–2 Minuten ist die Änderung auf der Website. Tipp: Mehrere Maschinen nacheinander ändern ist kein Problem."
     folder: src/content/maschinen
     extension: json
     format: json
@@ -59,28 +59,27 @@ collections:
     slug: "{{name}}"
     preview_path: "baumaschinen-mieten/{{slug}}/"
     identifier_field: name
-    summary: "{{name}} · {{status}}"
-    sortable_fields: [name, reihenfolge, status]
+    summary: "{{status}}   ·   {{name}}"
+    sortable_fields: [name, status, reihenfolge]
     view_filters:
-      - { label: "Verfügbar", field: status, pattern: verfuegbar }
-      - { label: "Vermietet", field: status, pattern: vermietet }
-      - { label: "Auf Anfrage", field: status, pattern: anfrage }
+      - { label: "🟢 Nur verfügbare", field: status, pattern: Verfügbar }
+      - { label: "🔴 Nur vermietete", field: status, pattern: Vermietet }
+      - { label: "🟡 Nur auf Anfrage", field: status, pattern: Anfrage }
     view_groups:
-      - { label: Kategorie, field: kategorie }
+      - { label: "Status", field: status }
+      - { label: "Kategorie", field: kategorie }
     editor:
       preview: false
     media_folder: /src/assets/maschinen
     public_folder: ../../assets/maschinen
     fields:
-      - { name: name, label: "Name", widget: string, hint: "z. B. „Minibagger TB 108“. Daraus entsteht bei neuen Maschinen die Adresse der Seite." }
+      # --- Das Wichtigste zuerst ---
       - name: status
         label: "Status"
         widget: select
-        default: anfrage
-        options:
-          - { label: "Verfügbar", value: verfuegbar }
-          - { label: "Auf Anfrage", value: anfrage }
-          - { label: "Vermietet", value: vermietet }
+        default: "🟡 Auf Anfrage"
+        options: ["🟢 Verfügbar", "🟡 Auf Anfrage", "🔴 Vermietet"]
+        hint: "Danach oben rechts auf „Veröffentlichen“ klicken. Die Website ist nach 1–2 Minuten aktualisiert."
       - name: vermietet_bis
         label: "Vermietet bis"
         widget: datetime
@@ -88,7 +87,15 @@ collections:
         format: "YYYY-MM-DD"
         date_format: "DD.MM.YYYY"
         time_format: false
-        hint: "Nur bei Status „Vermietet“ ausfüllen. Nach diesem Datum zeigt die Website automatisch „Auf Anfrage“."
+        hint: "Nur bei „🔴 Vermietet“ ausfüllen. Nach diesem Datum zeigt die Website von selbst „Auf Anfrage“."
+      - { name: name, label: "Name", widget: string, hint: "z. B. „Minibagger TB 108“. Bei bestehenden Maschinen bitte nicht umbenennen (die Adresse der Seite bleibt sonst die alte)." }
+      # --- Preise ---
+      - { name: preis_tag, label: "Preis pro Tag (€, zzgl. MwSt.)", widget: number, value_type: float, min: 0 }
+      - { name: preis_woche, label: "Preis pro Woche (€, zzgl. MwSt.)", widget: number, value_type: float, min: 0, required: false, hint: "Leer lassen, wenn es keinen Wochenpreis gibt." }
+      - { name: preis_monat, label: "Preis pro Monat (€, zzgl. MwSt.)", widget: number, value_type: float, min: 0, required: false, hint: "Leer lassen, wenn es keinen Monatspreis gibt." }
+      # --- Seltener gebraucht ---
+      - { name: bild, label: "Bild", widget: image, required: false, choose_url: false, hint: "JPG oder PNG, am besten 900 × 675 Pixel oder größer, Maschine freigestellt oder vor ruhigem Hintergrund." }
+      - { name: einsatz, label: "Kurzbeschreibung", widget: string, hint: "Ein Satz, erscheint auf der Karte und in Google." }
       - name: kategorie
         label: "Kategorie"
         widget: select
@@ -99,21 +106,18 @@ collections:
           - { label: "Anhänger & Dumper", value: transport }
           - { label: "Strom & Pumpen", value: strom }
           - { label: "Anbaugeräte & Werkzeug", value: zubehoer }
-      - { name: einsatz, label: "Einsatzzweck (Kurzbeschreibung)", widget: string, hint: "Ein Satz, erscheint auf der Karte und in Google." }
-      - { name: preis_tag, label: "Preis pro Tag (€, zzgl. MwSt.)", widget: number, value_type: float, min: 0 }
-      - { name: preis_woche, label: "Preis pro Woche (€, zzgl. MwSt.)", widget: number, value_type: float, min: 0, required: false }
-      - { name: preis_monat, label: "Preis pro Monat (€, zzgl. MwSt.)", widget: number, value_type: float, min: 0, required: false }
       - name: technische_daten
-        label: "Technische Daten"
+        label: "Technische Daten (zum Aufklappen anklicken)"
         label_singular: "Angabe"
         widget: list
+        collapsed: true
+        minimize_collapsed: true
         summary: "{{fields.bezeichnung}}: {{fields.wert}}"
         fields:
           - { name: bezeichnung, label: "Bezeichnung", widget: string, hint: "z. B. Eigengewicht" }
           - { name: wert, label: "Wert", widget: string, hint: "z. B. 855 kg" }
-      - { name: bild, label: "Bild", widget: image, required: false, choose_url: false, hint: "JPG oder PNG, am besten 900 × 675 Pixel oder größer, Maschine freigestellt oder vor ruhigem Hintergrund." }
       - { name: beliebt, label: "Auf der Startseite als „Beliebtes Gerät“ zeigen", widget: boolean, default: false }
-      - { name: reihenfolge, label: "Reihenfolge im Katalog", widget: number, value_type: int, default: 999, hint: "Kleinere Zahl = weiter vorne. Abstände in Zehnerschritten lassen Platz für neue Geräte." }
+      - { name: reihenfolge, label: "Reihenfolge im Katalog (nur bei Bedarf)", widget: number, value_type: int, default: 999, hint: "Kleinere Zahl = weiter vorne. Abstände in Zehnerschritten lassen Platz für neue Geräte." }
 
   - name: einstellungen
     label: Einstellungen

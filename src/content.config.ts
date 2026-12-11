@@ -7,6 +7,18 @@ const leer = <T extends z.ZodType>(s: T) =>
   z.preprocess((v) => (v === "" || v === null ? undefined : v), s.optional());
 
 /**
+ * Das CMS speichert den Status lesbar („🟢 Verfügbar“, „🟡 Auf Anfrage“, „🔴 Vermietet“),
+ * damit die Maschinenliste im CMS übersichtlich ist. Für die Website wird daraus der interne Schlüssel.
+ */
+const statusKey = (v: unknown) => {
+  const t = String(v ?? "").toLowerCase();
+  if (t.includes("verf")) return "verfuegbar";
+  if (t.includes("vermiet")) return "vermietet";
+  if (t.includes("anfrage")) return "anfrage";
+  return v;
+};
+
+/**
  * Mietkatalog: eine JSON-Datei pro Maschine in src/content/maschinen/.
  * Wird im CMS unter /admin gepflegt. Der Dateiname ist die URL der Maschine.
  */
@@ -17,7 +29,7 @@ const maschinen = defineCollection({
       name: z.string(),
       kategorie: z.enum(["bagger", "radlader", "verdichten", "transport", "strom", "zubehoer"]),
       einsatz: z.string(),
-      status: z.enum(["verfuegbar", "anfrage", "vermietet"]).default("anfrage"),
+      status: z.preprocess(statusKey, z.enum(["verfuegbar", "anfrage", "vermietet"]).default("anfrage")),
       vermietet_bis: leer(z.coerce.string()),
       preis_tag: z.coerce.number(),
       preis_woche: leer(z.coerce.number()),

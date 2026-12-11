@@ -2,7 +2,7 @@
   "name": "Kühlanhänger",
   "kategorie": "transport",
   "einsatz": "Kühlanhänger für Feste und Veranstaltungen",
-  "status": "anfrage",
+  "status": "🟡 Auf Anfrage",
   "preis_tag": 100,
   "technische_daten": [
     {
