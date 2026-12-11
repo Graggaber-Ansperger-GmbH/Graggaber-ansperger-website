@@ -93,17 +93,19 @@ Die Website läuft dann auf http://localhost:4321.
 ### 4.2 Netlify
 
 1. Auf netlify.com **Add new site → Import an existing project → GitHub** wählen und das Repository auswählen. Build-Befehl und Ordner kommen aus `netlify.toml`.
-2. **Formulare aktivieren:** Unter **Forms → Enable form detection**, danach einmal neu deployen (**Deploys → Trigger deploy**).
-3. **E-Mail-Benachrichtigungen** unter **Site configuration → Notifications → Emails and webhooks → Form submission notifications → Add notification → Email notification**. Pro Formular eine Benachrichtigung anlegen:
+2. **Formulare aktivieren** *(erledigt am 11.12.2026)*: **Forms → Turn on form detection**, danach einmal neu deployen. Das geht über den letzten Deploy, dort **⋯ → Retry with latest branch commit** wählen.
+3. **E-Mail-Benachrichtigungen** *(eingerichtet am 11.12.2026)*: unter **Forms → Notifications → Add a notification**, pro Formular eine:
 
    | Formular | Empfänger |
    |---|---|
-   | `erdbau-anfrage` | office@graggaber-ansperger.at |
+   | `erdbau-anfrage` | vorerst private Adresse des Website-Betreuers, später office@graggaber-ansperger.at |
+   | `kontakt` | vorerst private Adresse des Website-Betreuers, später office@graggaber-ansperger.at |
    | `mietanfrage` | info@lungauer-baumaschinenverleih.at |
    | `getraenke-anfrage` | office@luges.at |
-   | `kontakt` | office@graggaber-ansperger.at |
 
-   Der Betreff kommt von der Website, z. B. „Mietanfrage – Minibagger TB 108“.
+   **Wichtig:** Netlify schickt an jede Empfängeradresse eine Bestätigungs-E-Mail. Erst wenn dort auf den Link geklickt wurde, kommen die Anfragen an. Bis dahin steht in Netlify „Waiting for … to confirm“. Anfragen gehen trotzdem nie verloren, sie stehen immer auch unter **Forms → Submissions**.
+
+   Den Betreff setzt die Website selbst, z. B. „Mietanfrage – Minibagger TB 108“. Das Betreff-Feld in Netlify bleibt deshalb leer.
 4. **Spam:** Netlify filtert automatisch, zusätzlich hat jedes Formular ein unsichtbares Prüffeld. Verdächtige Einsendungen stehen unter **Forms → Spam**.
 5. **Mengen:** Wie viele Einsendungen frei sind, hängt vom Netlify-Tarif ab. Das steht unter **Forms → Usage**.
 
