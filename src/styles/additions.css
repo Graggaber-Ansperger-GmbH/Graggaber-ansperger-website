@@ -16,3 +16,8 @@ img{height:auto}
 /* Formular wird gesendet / Fehler */
 form.inq.sending button[type=submit]{opacity:.6;pointer-events:none}
 .form-ok.err-box{background:#FBE7E7;color:#6B1518}
+
+/* Netlify blendet im Gratis-Tarif unten rechts ein „Powered by Netlify“-Abzeichen ein
+   (iframe#nl-badge-frame, ca. 64px hoch). Solange es da ist, sitzen die
+   Schnellkontakt-Knöpfe darüber. Ohne Abzeichen greift wieder die normale Position. */
+body:has(#nl-badge-frame) .fab{bottom:76px}
