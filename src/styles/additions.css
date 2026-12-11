@@ -21,3 +21,4 @@ form.inq.sending button[type=submit]{opacity:.6;pointer-events:none}
    (iframe#nl-badge-frame, ca. 64px hoch). Solange es da ist, sitzen die
    Schnellkontakt-Knöpfe darüber. Ohne Abzeichen greift wieder die normale Position. */
 body:has(#nl-badge-frame) .fab{bottom:76px}
+body:has(#nl-badge-frame) .buybar{padding-bottom:64px}
