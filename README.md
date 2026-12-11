@@ -122,17 +122,13 @@ Die Website läuft dann auf http://localhost:4321.
 
 > **E-Mail nicht kaputtmachen:** Beim Umstellen der DNS-Einträge nur die Einträge für die Website ändern (A/ALIAS bzw. CNAME für `@` und `www`). Die **MX-Einträge** für die E-Mail-Postfächer bleiben unverändert.
 
-### 4.4 CMS-Anmeldung (DecapBridge)
+### 4.4 CMS-Anmeldung (DecapBridge) *(eingerichtet am 11.12.2026)*
 
-1. Auf **decapbridge.com** ein Konto anlegen. Der Gratis-Tarif reicht: 3 Websites, 10 Mitarbeiter pro Website.
-2. Auf GitHub einen **Fine-grained Token** erstellen: nur für dieses Repository, Berechtigung **Contents: Read and write**. Bei einer Organisation muss sie den Token eventuell freigeben (**Organisation → Settings → Personal access tokens**).
-3. In DecapBridge **Add site** wählen und Folgendes eintragen:
-   - Anbieter GitHub, Repository `Graggaber-Ansperger-GmbH/Graggaber-ansperger-website`
-   - den Token
-   - die CMS-Adresse `https://www.graggaber-ansperger.at/admin/index.html`
-   - Anmeldeart **Classic** (E-Mail + Passwort)
-4. DecapBridge zeigt danach eine fertige `config.yml`. Daraus **nur den `backend:`-Block** in `public/admin/config.yml` übernehmen. Er ersetzt den Platzhalter-Block mit `DECAPBRIDGE-SITE-ID`. Danach committen und pushen.
-5. Unter **Manage collaborators** die Mitarbeiter per E-Mail einladen. Sie bekommen eine Einladung und legen ihr Passwort selbst fest.
+- **DecapBridge-Konto:** beim Website-Betreuer. Dort unter **My Sites → Graggaber-Ansperger-GmbH/Graggaber-ansperger-website**.
+- **Mitarbeiter einladen:** In der Seite auf **Manage collaborators** klicken, die E-Mail-Adresse eintragen und senden. Die Person bekommt eine Einladung und legt ihr Passwort selbst fest. Der Gratis-Tarif erlaubt 10 Mitarbeiter pro Website.
+- **CMS-Adresse:** Vorerst trägt DecapBridge unter **Settings → Your Decap CMS login URL** die Netlify-Testadresse (`…netlify.app/admin/index.html`). **Nach der Domain-Umstellung** dort auf `https://www.graggaber-ansperger.at/admin/index.html` ändern.
+- **GitHub-Schlüssel läuft am 11.12.2027 ab.** Davor auf GitHub unter **Settings → Developer settings → Personal access tokens → Fine-grained tokens** einen neuen erzeugen: nur für dieses Repository, Rechte **Contents** und **Pull requests** jeweils *Read and write*. Ihn dann in DecapBridge unter **Settings → Github access token** eintragen. Ohne gültigen Schlüssel kann im CMS niemand speichern.
+- In `public/admin/config.yml` ist die DecapBridge-Site-ID im `backend:`-Block bereits eingetragen.
 
 ---
 
