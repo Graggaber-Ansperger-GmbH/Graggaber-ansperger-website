@@ -8,7 +8,7 @@
 # ---------------------------------------------------------------------------
 backend:
   name: git-gateway
-  repo: FIRMA/graggaber-ansperger-website   # GitHub-Organisation/Repository
+  repo: Graggaber-Ansperger-GmbH/Graggaber-ansperger-website
   branch: main
   identity_url: https://auth.decapbridge.com/sites/DECAPBRIDGE-SITE-ID
   gateway_url: https://gateway.decapbridge.com

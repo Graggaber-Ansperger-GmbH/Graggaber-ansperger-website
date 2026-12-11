@@ -84,7 +84,7 @@ Die Website läuft dann auf http://localhost:4321.
 1. Eine **GitHub-Organisation auf die Firma** anlegen, nicht auf ein Privatkonto, z. B. `graggaber-ansperger`.
 2. Darin das Repository `graggaber-ansperger-website` (privat) anlegen und den Code pushen:
    ```bash
-   git remote add origin https://github.com/ORGANISATION/graggaber-ansperger-website.git
+   git remote add origin https://github.com/Graggaber-Ansperger-GmbH/Graggaber-ansperger-website.git
    ```
    ```bash
    git push -u origin main
@@ -123,7 +123,7 @@ Die Website läuft dann auf http://localhost:4321.
 1. Auf **decapbridge.com** ein Konto anlegen. Der Gratis-Tarif reicht: 3 Websites, 10 Mitarbeiter pro Website.
 2. Auf GitHub einen **Fine-grained Token** erstellen: nur für dieses Repository, Berechtigung **Contents: Read and write**. Bei einer Organisation muss sie den Token eventuell freigeben (**Organisation → Settings → Personal access tokens**).
 3. In DecapBridge **Add site** wählen und Folgendes eintragen:
-   - Anbieter GitHub, Repository `ORGANISATION/graggaber-ansperger-website`
+   - Anbieter GitHub, Repository `Graggaber-Ansperger-GmbH/Graggaber-ansperger-website`
    - den Token
    - die CMS-Adresse `https://www.graggaber-ansperger.at/admin/index.html`
    - Anmeldeart **Classic** (E-Mail + Passwort)
