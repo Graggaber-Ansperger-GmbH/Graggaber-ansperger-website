@@ -9,11 +9,92 @@ Website der **Graggaber & Ansperger GmbH**, des **Lungauer Baumaschinenverleihs*
 
 ---
 
+## Überblick: Wie alles zusammenhängt
+
+*Stand der Preise: Dezember 2026, von den Seiten von Netlify und DecapBridge.*
+
+```
+  Mitarbeiter
+        │  ändert z. B. Maschinenstatus
+        ▼
+  ┌──────────────┐   Anmeldung    ┌──────────────┐
+  │  CMS         │◄──────────────►│ DecapBridge  │  (Wer darf ins CMS?)
+  │  …/admin     │                └──────────────┘
+  └──────┬───────┘
+         │ speichert die Änderung als Datei
+         ▼
+  ┌──────────────┐
+  │   GitHub     │  (Ablage aller Dateien der Website, mit Verlauf)
+  └──────┬───────┘
+         │ meldet „neue Version da“
+         ▼
+  ┌──────────────┐   baut die Seite neu (1–2 Min.)
+  │   Netlify    │──► Website online + Formulare → E-Mail
+  └──────────────┘
+         ▲
+  Domain graggaber-ansperger.at zeigt hierher
+```
+
+| Baustein | Was er macht | Wo |
+|---|---|---|
+| **GitHub** | Der „Aktenschrank“: alle Dateien der Website (Texte, Bilder, Maschinendaten). Jede Änderung wird mit Datum und Person gespeichert, man kann also immer zurück. | github.com → Graggaber-Ansperger-GmbH |
+| **Netlify** | Der „Drucker“: Sobald sich in GitHub etwas ändert, baut Netlify die Website neu und stellt sie online. Nimmt auch die Formular-Anfragen entgegen und schickt sie per E-Mail weiter. | app.netlify.com |
+| **CMS** (Decap) | Die Eingabemaske für Nicht-Techniker. Schreibt Änderungen direkt in GitHub. | `/admin` auf der Website |
+| **DecapBridge** | Der Türsteher: regelt, wer sich im CMS anmelden darf (Google, Microsoft oder E-Mail + Passwort). | decapbridge.com |
+
+**Ablauf einer Änderung:** Ein Mitarbeiter setzt im CMS einen Bagger auf „Vermietet“ und klickt auf **Veröffentlichen**. Das CMS speichert die Änderung in GitHub. Netlify bemerkt das und baut die Website neu. Nach 1–2 Minuten ist die Änderung online.
+
+### Wo ändere ich was?
+
+| Ich will … | Wo |
+|---|---|
+| Status, Preise, technische Daten oder Bild einer Maschine ändern, eine Maschine hinzufügen oder löschen | **CMS → Mietkatalog** |
+| WhatsApp-Nummer, Referenzliste oder Stellenangebote ändern | **CMS → Einstellungen** |
+| Mitarbeiter ins CMS einladen oder entfernen | **DecapBridge → Manage collaborators** |
+| Empfänger der Formular-Mails ändern | **Netlify → Forms → Notifications** |
+| Eingegangene Anfragen ansehen | **Netlify → Forms** (zusätzlich zur E-Mail) |
+| Fließtexte, Fotos der Seiten, Telefonnummern im Seitenkopf, neue Seiten, Design | **Nicht im CMS.** Das ist Code und braucht einen Webentwickler. Die Änderung landet über GitHub automatisch auf der Website. |
+| Domain umstellen | Netlify → Domains, plus beim Domain-Anbieter (siehe Abschnitt 4.3) |
+
+Das CMS deckt bewusst nur den Mietkatalog und die Einstellungen ab. So kann im Alltag niemand versehentlich das Layout kaputt machen.
+
+### Was kostet was?
+
+| Dienst | Kosten | Wann es Geld kostet |
+|---|---|---|
+| **GitHub** | gratis | Bleibt gratis, weil das Repository öffentlich ist. Es enthält keine Passwörter. |
+| **Decap CMS** | gratis | Open Source, nie. |
+| **DecapBridge** | gratis | Bis 3 Websites und 10 Personen pro Website. Für mehr gibt es „Professional“ um 9 $/Monat. |
+| **Netlify** | gratis | Siehe unten. Der nächste Tarif „Personal“ kostet 9 $/Monat. |
+| **Domain** | wie bisher | Läuft weiter beim bisherigen Anbieter, ebenso die E-Mail-Postfächer. |
+| **Google Search Console** | gratis | – |
+
+**Achtung bei Netlify:** Der Gratis-Tarif hat **300 Credits pro Monat**, und das ist eine **harte Grenze**.
+- Jede Veröffentlichung kostet **15 Credits**, egal ob durch „Veröffentlichen“ im CMS oder durch eine Code-Änderung.
+- Besucher-Datenverkehr kostet 20 Credits pro GB.
+- Formular-Anfragen kosten nichts.
+
+Damit bleiben realistisch nur **etwa 15 Veröffentlichungen pro Monat**. Sind die Credits aufgebraucht, **stoppt Netlify die Website bis zum Monatsende**.
+
+**Empfehlung:**
+- Bis zum Go-live reicht der Gratis-Tarif.
+- Sobald Mitarbeiter regelmäßig Maschinen umstellen, auf **Netlify Personal** wechseln: 9 $/Monat, 1.000 Credits, also rund 60 Veröffentlichungen. Credits lassen sich dort nachkaufen (500 für 5 $).
+- Den Verbrauch zeigt Netlify unter **Team → Billing → Usage**.
+- **Tipp für Mitarbeiter:** Mehrere Maschinen auf einmal ändern und erst dann veröffentlichen.
+
+### Regelmäßig zu tun
+
+- **Jährlich, spätestens am 11.12.2027:** den GitHub-Schlüssel für DecapBridge erneuern (siehe Abschnitt 4.4). Ohne ihn kann im CMS niemand speichern.
+- **Gelegentlich:** die Netlify-Credits unter **Usage** anschauen.
+- **Sonst nichts:** Es gibt keinen Server, der gewartet oder aktualisiert werden muss.
+
+---
+
 ## 1. Inhalte pflegen (für Mitarbeiter)
 
 ### Maschinenstatus ändern
 
-1. **https://www.graggaber-ansperger.at/admin/** öffnen und mit E-Mail und Passwort anmelden.
+1. **https://www.graggaber-ansperger.at/admin/** öffnen, auf **Login** klicken und anmelden: mit Google, Microsoft oder E-Mail + Passwort, je nachdem, was bei der Einladung gewählt wurde.
 2. Links **Mietkatalog** wählen. Über **Filtern nach** sehen Sie z. B. nur die vermieteten Geräte, über **Gruppieren nach** die Geräte nach Kategorie.
 3. Die Maschine anklicken.
 4. Bei **Status** eines wählen:
@@ -125,7 +206,7 @@ Die Website läuft dann auf http://localhost:4321.
 ### 4.4 CMS-Anmeldung (DecapBridge) *(eingerichtet am 11.12.2026)*
 
 - **DecapBridge-Konto:** beim Website-Betreuer. Dort unter **My Sites → Graggaber-Ansperger-GmbH/Graggaber-ansperger-website**.
-- **Mitarbeiter einladen:** In der Seite auf **Manage collaborators** klicken, die E-Mail-Adresse eintragen und senden. Die Person bekommt eine Einladung und legt ihr Passwort selbst fest. Der Gratis-Tarif erlaubt 10 Mitarbeiter pro Website.
+- **Mitarbeiter einladen:** In der Seite auf **Manage collaborators** klicken, die E-Mail-Adresse eintragen und senden. Die Person bekommt eine Einladung und wählt selbst, ob sie sich mit Google, Microsoft oder einem eigenen Passwort anmeldet. Der Gratis-Tarif erlaubt 10 Mitarbeiter pro Website.
 - **CMS-Adresse:** Vorerst trägt DecapBridge unter **Settings → Your Decap CMS login URL** die Netlify-Testadresse (`…netlify.app/admin/index.html`). **Nach der Domain-Umstellung** dort auf `https://www.graggaber-ansperger.at/admin/index.html` ändern.
 - **GitHub-Schlüssel läuft am 11.12.2027 ab.** Davor auf GitHub unter **Settings → Developer settings → Personal access tokens → Fine-grained tokens** einen neuen erzeugen: nur für dieses Repository, Rechte **Contents** und **Pull requests** jeweils *Read and write*. Ihn dann in DecapBridge unter **Settings → Github access token** eintragen. Ohne gültigen Schlüssel kann im CMS niemand speichern.
 - In `public/admin/config.yml` ist die DecapBridge-Site-ID im `backend:`-Block bereits eingetragen.
